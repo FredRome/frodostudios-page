@@ -1,10 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const version = '0.3.0';
-const dmg = '/weddingplayer/Wedding-Player_0.3.0_universal.dmg';
+const version = '0.4.0';
+const dmg = '/weddingplayer/Wedding-Player_0.4.0_universal.dmg';
 const sha256 =
-  'e0ab1448817a3e4680c77fa8f0e777081ee5d1bcb83df026e2deebb434c22ad5';
+  'a944cd7a0e2c48a8ea136dbb5640c95989575c23161afba73ab5647b4b21c703';
 
 const triggerKeys = [
   { keys: '0–9, z x c v b', desc: 'Spela det klippet från början (tryck igen = starta om)' },
@@ -19,6 +19,13 @@ const triggerKeys = [
 ];
 
 const releases = [
+  {
+    version: '0.4.0',
+    date: '2026-06-28',
+    notes: [
+      'Ett klipp kan stanna kvar på sista bildrutan när det tar slut, i stället för att gå till loopen automatiskt (val i setup). Tillbaka till loopen med Esc.',
+    ],
+  },
   {
     version: '0.3.0',
     date: '2026-06-23',
