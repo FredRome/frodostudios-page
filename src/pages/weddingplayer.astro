@@ -1,24 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const version = '0.5.0';
-const dmg = '/weddingplayer/Wedding-Player_0.5.0_universal.dmg';
+const version = '0.6.0';
+const dmg = '/weddingplayer/Wedding-Player_0.6.0_universal.dmg';
 const sha256 =
-  '4ad2c892fdbb885ea35ae7d4ac7b46767753b127e92926744c97e7f25b79d035';
+  'ca53b878e997a3c395d1d5dce02f8b1b69c6a08a1610ddd6b451ab4d37850a6a';
 
 const triggerKeys = [
-  { keys: '0–9, z x c v b', desc: 'Spela det klippet från början (tryck igen = starta om)' },
+  { keys: '0–9, z x c v b, a s d f g', desc: 'Spela det klippet från början (tryck igen = starta om)' },
   { keys: 'K', desc: 'Live-kamera i fullskärm (t.ex. tombola-dragning)' },
   { keys: 'H', desc: 'Spegla kamerabilden' },
   { keys: 'Esc', desc: 'Tillbaka till loopen' },
   { keys: 'Mellanslag', desc: 'Pausa / spela' },
   { keys: 'M', desc: 'Ljud av / på' },
   { keys: '↑ / ↓', desc: 'Höj / sänk volymen' },
-  { keys: 'F', desc: 'Gå till fullskärm igen' },
+  { keys: 'Enter', desc: 'Gå till fullskärm igen' },
   { keys: 'Q', desc: 'Avsluta showen, tillbaka till inställningar' },
 ];
 
 const releases = [
+  {
+    version: '0.6.0',
+    date: '2026-06-28',
+    notes: [
+      'Fem nya triggertangenter: A, S, D, F och G (så a.mp4, s.png, o.s.v.) – totalt 20 klipptangenter plus loopen.',
+      'Fullskärm-igen flyttad till Enter och debug till ` (backtick), så F och D kan användas som triggers.',
+    ],
+  },
   {
     version: '0.5.0',
     date: '2026-06-28',
@@ -159,7 +167,8 @@ const releases = [
         <pre class="rounded-xl border border-white/10 bg-space-950 px-4 py-3 text-sm text-slate-400 font-mono overflow-x-auto"><span class="text-slate-500">min-bröllopsmapp/</span>
 ├── <span class="text-white">loop.mp4</span>   ← spelas hela tiden när inget annat är igång
 ├── <span class="text-white">0.mp4</span> … <span class="text-white">9.mp4</span>   ← spelas när du trycker 0–9
-└── <span class="text-white">z.mp4 · x.mp4 · c.mp4 · v.mp4 · b.mp4</span></pre>
+├── <span class="text-white">z.mp4 · x.mp4 · c.mp4 · v.mp4 · b.mp4</span>
+└── <span class="text-white">a.mp4 · s.mp4 · d.mp4 · f.mp4 · g.mp4</span></pre>
         <div class="mt-4 rounded-xl border border-violet-500/30 bg-violet-500/10 px-4 py-3 text-sm text-slate-300">
           <strong class="text-violet-300">Bilder funkar också:</strong> varje tangent (och loopen) kan
           vara en <strong class="text-white">PNG eller JPG</strong> i stället för MP4 — t.ex.
