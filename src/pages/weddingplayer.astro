@@ -1,10 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const version = '0.4.0';
-const dmg = '/weddingplayer/Wedding-Player_0.4.0_universal.dmg';
+const version = '0.5.0';
+const dmg = '/weddingplayer/Wedding-Player_0.5.0_universal.dmg';
 const sha256 =
-  'a944cd7a0e2c48a8ea136dbb5640c95989575c23161afba73ab5647b4b21c703';
+  '4ad2c892fdbb885ea35ae7d4ac7b46767753b127e92926744c97e7f25b79d035';
 
 const triggerKeys = [
   { keys: '0–9, z x c v b', desc: 'Spela det klippet från början (tryck igen = starta om)' },
@@ -19,6 +19,14 @@ const triggerKeys = [
 ];
 
 const releases = [
+  {
+    version: '0.5.0',
+    date: '2026-06-28',
+    notes: [
+      'Stöd för stillbilder (PNG/JPG) på vilken tangent som helst, även loopen – t.ex. 3.png i mappen.',
+      'Bilder visas med bevarad bildkvot (svarta kanter, ingen utsträckning) och ligger kvar tills du byter.',
+    ],
+  },
   {
     version: '0.4.0',
     date: '2026-06-28',
@@ -152,7 +160,14 @@ const releases = [
 ├── <span class="text-white">loop.mp4</span>   ← spelas hela tiden när inget annat är igång
 ├── <span class="text-white">0.mp4</span> … <span class="text-white">9.mp4</span>   ← spelas när du trycker 0–9
 └── <span class="text-white">z.mp4 · x.mp4 · c.mp4 · v.mp4 · b.mp4</span></pre>
-        <div class="mt-5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-slate-300">
+        <div class="mt-4 rounded-xl border border-violet-500/30 bg-violet-500/10 px-4 py-3 text-sm text-slate-300">
+          <strong class="text-violet-300">Bilder funkar också:</strong> varje tangent (och loopen) kan
+          vara en <strong class="text-white">PNG eller JPG</strong> i stället för MP4 — t.ex.
+          <code class="text-violet-200">3.png</code> eller <code class="text-violet-200">loop.jpg</code>.
+          Bilden visas med bevarad bildkvot (svarta kanter, ingen utsträckning) och ligger kvar tills
+          du byter. Finns både video och bild för samma tangent vinner MP4:n.
+        </div>
+        <div class="mt-4 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-slate-300">
           <strong class="text-amber-400">Viktigt om videoformat:</strong> använd vanlig
           <strong class="text-white">H.264 / 8-bitars (yuv420p)</strong> MP4. Filmer i 10-bitars färg,
           HEVC eller 4:2:2 kan visas gröna eller trasiga — exportera om dem då.
