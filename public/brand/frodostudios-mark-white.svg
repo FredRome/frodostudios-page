@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="FrodoStudios mark">
+  <title>FrodoStudios mark</title>
+  
+  <g id="mark">
+    <path d="M50 6 L88.1 28 L88.1 72 L50 94 L11.9 72 L11.9 28 Z" fill="none" stroke="#F1F0FF" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M50 6 L88.1 28 L88.1 72 L50 94 L11.9 72 L11.9 28 Z M36 27 H66 V39 H49 V45 H61 V56 H49 V73 H36 Z" fill="#F1F0FF" fill-rule="evenodd"/>
+    <path d="M87 2 L89.6 9.4 L97 12 L89.6 14.6 L87 22 L84.4 14.6 L77 12 L84.4 9.4 Z" fill="#F1F0FF" opacity="1"/>
+  </g>
+</svg>

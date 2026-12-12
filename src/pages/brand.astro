@@ -1,0 +1,208 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const B = '/brand';
+
+const logos = [
+  { name: 'Stacked', note: 'Splash screens, square spaces', file: 'frodostudios-logo-stacked', png: 'frodostudios-logo-stacked-color-2048.png' },
+  { name: 'Horizontal', note: 'Menus, credits, web headers', file: 'frodostudios-logo-horizontal', png: 'frodostudios-logo-horizontal-color-2048.png' },
+  { name: 'Mark', note: 'App icons, small sizes, watermarks', file: 'frodostudios-mark', png: 'frodostudios-mark-color-512.png' },
+];
+
+const schemes = [
+  { key: 'color', label: 'Color', bg: 'bg-[#070810]', note: 'Dark backgrounds' },
+  { key: 'white', label: 'White', bg: 'bg-[#8B5CF6]', note: 'Photos, colored backgrounds' },
+  { key: 'light-bg', label: 'Light', bg: 'bg-[#F1F0FF]', note: 'Light backgrounds' },
+  { key: 'black', label: 'Black', bg: 'bg-white', note: 'One-color print' },
+];
+
+const colors = [
+  { name: 'Portal Violet', hex: '#8B5CF6', rgb: '139 92 246', use: 'The mark, STUDIOS, accents', swatch: 'bg-[#8B5CF6]' },
+  { name: 'Spark Cyan', hex: '#22D3EE', rgb: '34 211 238', use: 'The spark only, small highlights', swatch: 'bg-[#22D3EE]' },
+  { name: 'Starlight', hex: '#F1F0FF', rgb: '241 240 255', use: 'FRODO on dark, light backgrounds', swatch: 'bg-[#F1F0FF]' },
+  { name: 'Deep Space', hex: '#070810', rgb: '7 8 16', use: 'Splash background', swatch: 'bg-[#070810] ring-1 ring-white/15' },
+  { name: 'Ink', hex: '#0A0B14', rgb: '10 11 20', use: 'App icon background, text on light', swatch: 'bg-[#0A0B14] ring-1 ring-white/15' },
+];
+
+const splashes = [
+  { label: 'Portrait 1080×1920', file: 'frodostudios-splash-portrait-1080x1920.png', cls: 'aspect-[9/16] w-28' },
+  { label: 'Landscape 1920×1080', file: 'frodostudios-splash-landscape-1920x1080.png', cls: 'aspect-video w-72' },
+  { label: 'Square 1080×1080', file: 'frodostudios-splash-square-1080.png', cls: 'aspect-square w-40' },
+];
+
+const dl = 'inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-md border border-violet-500/30 bg-violet-500/10 text-violet-200 hover:bg-violet-500/20 transition-colors';
+---
+
+<Layout
+  title="FrodoStudios brand assets"
+  description="Logos, colors, splash screens and intro videos for FrodoStudios games."
+>
+  <nav class="sticky top-0 z-50 px-6 py-4 flex items-center justify-between backdrop-blur-md bg-space-900/80 border-b border-white/5">
+    <a href="/" class="flex items-center gap-3">
+      <img src={`${B}/frodostudios-logo-horizontal-color.svg`} alt="FrodoStudios" class="h-8" />
+    </a>
+    <a href="/" class="text-sm font-medium text-slate-400 hover:text-white transition-colors px-4 py-2 rounded-full hover:bg-white/5">
+      ← Our games
+    </a>
+  </nav>
+
+  <main class="bg-space-950 text-slate-300">
+    <!-- Hero -->
+    <section class="px-6 pt-20 pb-16 text-center">
+      <img src={`${B}/frodostudios-logo-stacked-color.svg`} alt="FrodoStudios logo" class="mx-auto w-[min(70vw,22rem)]" />
+      <h1 class="mt-12 font-display text-4xl sm:text-5xl font-semibold text-white">Brand assets</h1>
+      <p class="mt-4 max-w-xl mx-auto text-lg text-slate-400">
+        Logos, colors, splash screens and intro videos for every FrodoStudios game. Everything here is vector or full resolution.
+      </p>
+      <a
+        href={`${B}/frodostudios-brand-kit.zip`}
+        download
+        class="mt-8 inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-display font-medium text-lg transition-all hover:scale-105"
+      >
+        Download the full kit (.zip)
+      </a>
+    </section>
+
+    <div class="max-w-5xl mx-auto px-6 pb-24 space-y-20">
+      <!-- Logos -->
+      <section>
+        <h2 class="font-display text-3xl font-semibold text-white mb-2">Logo</h2>
+        <p class="text-slate-400 mb-8 max-w-2xl">
+          The Portal: a hexagon with a negative-space F and a spark. Use the stacked logo on splash screens, the horizontal one in menus and credits, and the mark alone where space is tight.
+        </p>
+        <div class="space-y-6">
+          {logos.map((logo) => (
+            <div class="rounded-2xl border border-white/10 bg-space-800 p-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+                <h3 class="font-display text-xl text-white">{logo.name}</h3>
+                <span class="text-sm text-slate-500">{logo.note}</span>
+              </div>
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                {schemes.map((s) => (
+                  <div class="rounded-xl overflow-hidden border border-white/10">
+                    <div class={`${s.bg} h-36 flex items-center justify-center p-6`}>
+                      <img src={`${B}/${logo.file}-${s.key}.svg`} alt={`${logo.name} logo, ${s.label.toLowerCase()}`} class="max-h-full max-w-full" />
+                    </div>
+                    <div class="flex items-center justify-between gap-2 px-3 py-2 bg-space-900">
+                      <span class="text-xs text-slate-400">{s.label} · {s.note}</span>
+                      <a href={`${B}/${logo.file}-${s.key}.svg`} download class={dl}>SVG</a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <a href={`${B}/${logo.png}`} download class={dl}>PNG, color, transparent</a>
+                {logo.file === 'frodostudios-logo-stacked' && (
+                  <a href={`${B}/frodostudios-logo-stacked-white-2048.png`} download class={dl}>PNG, white, transparent</a>
+                )}
+                {logo.file === 'frodostudios-mark' && (
+                  <>
+                    <a href={`${B}/frodostudios-mark-white-512.png`} download class={dl}>PNG, white</a>
+                    <a href={`${B}/frodostudios-app-icon-1024.png`} download class={dl}>App icon 1024</a>
+                    <a href={`${B}/frodostudios-favicon-32.png`} download class={dl}>Favicon 32</a>
+                  </>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Colors -->
+      <section>
+        <h2 class="font-display text-3xl font-semibold text-white mb-2">Colors</h2>
+        <p class="text-slate-400 mb-8 max-w-2xl">Violet carries the brand. Cyan is only for the spark and small highlights, never large areas.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {colors.map((c) => (
+            <div class="rounded-xl border border-white/10 bg-space-800 overflow-hidden">
+              <div class={`h-20 ${c.swatch}`}></div>
+              <div class="p-3">
+                <p class="font-medium text-white text-sm">{c.name}</p>
+                <p class="font-mono text-xs text-slate-300 mt-1 select-all">{c.hex}</p>
+                <p class="font-mono text-xs text-slate-500">RGB {c.rgb}</p>
+                <p class="text-xs text-slate-400 mt-2">{c.use}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Splash and intro -->
+      <section>
+        <h2 class="font-display text-3xl font-semibold text-white mb-2">Splash screens and intro</h2>
+        <p class="text-slate-400 mb-8 max-w-2xl">
+          Ready-made images on Deep Space, plus a 1.5-second intro: fade in, the spark pops, hold, fade out.
+        </p>
+        <div class="flex flex-wrap items-end gap-6">
+          {splashes.map((s) => (
+            <figure class="space-y-2">
+              <img src={`${B}/${s.file}`} alt={`FrodoStudios splash, ${s.label}`} class={`${s.cls} rounded-lg border border-white/10 object-cover`} loading="lazy" />
+              <figcaption class="flex items-center gap-2 text-xs text-slate-400">
+                {s.label}
+                <a href={`${B}/${s.file}`} download class={dl}>PNG</a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="mt-8 grid md:grid-cols-[2fr_1fr] gap-6 items-start">
+          <figure class="space-y-2">
+            <video src={`${B}/frodostudios-intro-landscape-1920x1080.mp4`} class="w-full rounded-lg border border-white/10" autoplay muted loop playsinline></video>
+            <figcaption class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              Intro, landscape
+              <a href={`${B}/frodostudios-intro-landscape-1920x1080.mp4`} download class={dl}>MP4</a>
+              <a href={`${B}/frodostudios-intro-portrait-1080x1920.mp4`} download class={dl}>MP4, portrait</a>
+            </figcaption>
+          </figure>
+          <div class="rounded-xl border border-white/10 bg-space-800 p-5 text-sm leading-relaxed">
+            <h3 class="font-display text-lg text-white mb-2">Intro timing</h3>
+            <ul class="space-y-1 text-slate-400">
+              <li><span class="text-slate-200">0.0–0.3 s</span> fade in, scale 94→100%</li>
+              <li><span class="text-slate-200">0.3–0.6 s</span> spark pops to 135% and settles</li>
+              <li><span class="text-slate-200">0.6–1.2 s</span> hold</li>
+              <li><span class="text-slate-200">1.2–1.5 s</span> fade out</li>
+            </ul>
+            <p class="mt-3 text-slate-500">Easing is ease-out cubic. For Godot, rebuild this with an AnimationPlayer on the SVG, since Godot plays only Ogg Theora video.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Usage -->
+      <section>
+        <h2 class="font-display text-3xl font-semibold text-white mb-8">Using it in a game</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="rounded-2xl border border-emerald-500/20 bg-space-800 p-6">
+            <h3 class="font-display text-xl text-emerald-300 mb-3">Do</h3>
+            <ul class="space-y-2 text-sm leading-relaxed list-disc pl-5 marker:text-emerald-400">
+              <li>Show the intro after the app has launched, keep it under 1.5 s, and let a tap skip it.</li>
+              <li>Keep clear space around the logo of at least a quarter of the mark's height.</li>
+              <li>Keep the mark at least 24 px tall and the horizontal logo at least 120 px wide.</li>
+              <li>Use the white version on photos and busy art.</li>
+              <li>Credit line: <span class="text-white">A FrodoStudios game · Published by Grundur Labs</span></li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-rose-500/20 bg-space-800 p-6">
+            <h3 class="font-display text-xl text-rose-300 mb-3">Don't</h3>
+            <ul class="space-y-2 text-sm leading-relaxed list-disc pl-5 marker:text-rose-400">
+              <li>Put the logo in the iOS launch screen. Apple asks that it look like the app's first screen.</li>
+              <li>Recolor, stretch, rotate, or add glows and shadows.</li>
+              <li>Move the spark or use it without the hexagon.</li>
+              <li>Retype the wordmark in a font. Its letters are custom shapes.</li>
+              <li>Add the intro to CrazyGames or Poki builds without checking the portal's load-time rules first.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-6 rounded-2xl border border-white/10 bg-space-800 p-6 text-sm leading-relaxed text-slate-400">
+          <h3 class="font-display text-xl text-white mb-3">Fonts</h3>
+          <p>
+            The wordmark is drawn, not typed. For in-game text next to the brand, use
+            <span class="text-white">Fredoka</span> for headings and <span class="text-white">Inter</span> for body text, both free on Google Fonts.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="py-10 px-6 bg-space-900 border-t border-white/5 text-center text-sm text-slate-500">
+    © {new Date().getFullYear()} Grundur AB. FrodoStudios is the game label of Grundur Labs.
+  </footer>
+</Layout>
