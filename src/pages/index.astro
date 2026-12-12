@@ -4,7 +4,36 @@ import logo from '../../image.png';
 
 const logoSrc = typeof logo === 'string' ? logo : logo.src;
 
-const games = [
+type StoreLinks = { web?: string; android?: string; ios?: string };
+
+const linkLabels: { key: keyof StoreLinks; label: string }[] = [
+  { key: 'web', label: 'Play on Web' },
+  { key: 'android', label: 'Google Play' },
+  { key: 'ios', label: 'App Store' },
+];
+
+const mergeFcLinks: StoreLinks = {
+  web: 'https://mergefc.grundur.com/?ref=frodostudios',
+  android: 'https://play.google.com/store/apps/details?id=com.romehed.mergefc',
+  ios: 'https://apps.apple.com/app/id6787770842',
+};
+
+const games: {
+  id: string;
+  name: string;
+  genre: string;
+  tagline: string;
+  description: string;
+  platforms: string[];
+  status: string;
+  statusColor: string;
+  screenshot: string;
+  screenshotAlt: string;
+  links?: StoreLinks;
+  borderColor: string;
+  glowColor: string;
+  badgeColor: string;
+}[] = [
   {
     id: 'merge-fc',
     name: 'MERGE FC',
@@ -12,11 +41,12 @@ const games = [
     tagline: 'Merge your team to the top',
     description:
       'A fast football merge game where every stronger player changes the match. Build chemistry, watch shots and saves play out, climb weekly leagues, and win through smart play — never pay-to-win.',
-    platforms: ['Android'],
-    status: 'In Development',
+    platforms: ['iOS', 'Android', 'Web'],
+    status: 'Out Now',
     statusColor: 'text-lime-400',
     screenshot: '/games/mergefc/merge.png',
     screenshotAlt: 'MERGE FC merge screen showing matching football players',
+    links: mergeFcLinks,
     borderColor: 'border-lime-500/30',
     glowColor: 'hover:shadow-lime-500/20',
     badgeColor: 'bg-lime-500/20 text-lime-300 border-lime-500/30',
@@ -29,11 +59,15 @@ const games = [
     description:
       'Defend your realm in a war of succession. Command towers of steel, fire, and frost across an unfolding story-driven campaign with real depth — no pay-to-win, just strategy.',
     platforms: ['iOS', 'Android', 'Web'],
-    status: 'Chapter 1 Available',
+    status: 'Out Now',
     statusColor: 'text-emerald-400',
     screenshot: '/games/tdgame-screen.png',
     screenshotAlt: 'The Broken Crown campaign screen showing Chapter 1 levels',
-    url: 'https://game.frodostudios.com',
+    links: {
+      web: 'https://game.frodostudios.com',
+      android: 'https://play.google.com/store/apps/details?id=com.brokencrown.towerdefense',
+      ios: 'https://apps.apple.com/app/id6835207674',
+    },
     borderColor: 'border-violet-500/30',
     glowColor: 'hover:shadow-violet-500/20',
     badgeColor: 'bg-violet-500/20 text-violet-300 border-violet-500/30',
@@ -45,15 +79,32 @@ const games = [
     tagline: 'Fight, build and hold the crystal',
     description:
       'A third-person action tower defense. Fight as a knight beside your towers, combine frost, fire, lightning and cannon fire into synergies, and pick a new boon after every wave.',
-    platforms: ['Web', 'Mobile'],
+    platforms: ['Web'],
     status: 'Playable Demo',
     statusColor: 'text-sky-400',
     screenshot: '/games/bastion-screen.jpg',
     screenshotAlt: 'Project Bastion key art: a knight defending a glowing crystal with towers',
-    url: 'https://bastion.frodostudios.com',
+    links: { web: 'https://bastion.frodostudios.com' },
     borderColor: 'border-sky-500/30',
     glowColor: 'hover:shadow-sky-500/20',
     badgeColor: 'bg-sky-500/20 text-sky-300 border-sky-500/30',
+  },
+  {
+    id: 'pinch-point',
+    name: 'Pinch Point',
+    genre: 'Merge Tower Defense',
+    tagline: 'Tidepool defense with a crab army',
+    description:
+      'Summon and merge crabs, jellyfish and octopuses to hold the tidepool against waves of litter and sea monsters. Quick runs, big bosses, and plenty of heroes to unlock.',
+    platforms: ['Web'],
+    status: 'Playable Demo',
+    statusColor: 'text-teal-400',
+    screenshot: '/games/pinchpoint-screen.png',
+    screenshotAlt: 'Pinch Point cover art: a cartoon crab with sea creatures and angry litter',
+    links: { web: 'https://frodostudios.com/pinchpoint' },
+    borderColor: 'border-teal-500/30',
+    glowColor: 'hover:shadow-teal-500/20',
+    badgeColor: 'bg-teal-500/20 text-teal-300 border-teal-500/30',
   },
   {
     id: 'ljudjakten',
@@ -67,10 +118,26 @@ const games = [
     statusColor: 'text-emerald-400',
     screenshot: '/games/ljudjakten-screen.png',
     screenshotAlt: 'Ljudjakten home screen on mobile',
-    url: 'https://www.ljudjakten.se',
+    links: { web: 'https://www.ljudjakten.se' },
     borderColor: 'border-orange-500/30',
     glowColor: 'hover:shadow-orange-500/20',
     badgeColor: 'bg-orange-500/20 text-orange-300 border-orange-500/30',
+  },
+  {
+    id: 'living-guild',
+    name: 'Living Guild',
+    genre: 'Action RPG',
+    tagline: 'Lead a party, grow your guild',
+    description:
+      'A mobile RPG campaign with three heroes and loyal companions. Fight real-time battles with cleaves, guards and dodges, make choices that change the guild, and set out on compact expeditions.',
+    platforms: ['iOS', 'Android'],
+    status: 'In Development',
+    statusColor: 'text-rose-400',
+    screenshot: '/games/livingguild-screen.jpg',
+    screenshotAlt: 'Living Guild courtyard battle with a mage casting Spark Bolt beside two companions',
+    borderColor: 'border-rose-500/30',
+    glowColor: 'hover:shadow-rose-500/20',
+    badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30',
   },
   {
     id: 'english-quest',
@@ -198,7 +265,7 @@ const games = [
           <div class="relative flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-12">
             <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_20%,rgba(132,204,22,0.16),transparent_32%),radial-gradient(circle_at_85%_75%,rgba(250,204,21,0.10),transparent_30%)]"></div>
             <div class="relative">
-              <p class="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-lime-300">Best one yet</p>
+              <p class="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-lime-300">Out now on iPhone, Android and Web</p>
               <h2 class="font-display text-5xl font-semibold leading-none text-white sm:text-6xl">MERGE FC</h2>
               <p class="mt-5 max-w-xl text-xl leading-relaxed text-slate-300">
                 Merge players, build chemistry, and send your club up the weekly league table.
@@ -229,9 +296,24 @@ const games = [
                 <span class="rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-sm font-medium text-amber-200">
                   Legendary players
                 </span>
-                <span class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300">
-                  Android in development
-                </span>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-3">
+                {linkLabels
+                  .filter(({ key }) => mergeFcLinks[key])
+                  .map(({ key, label }, i) => (
+                    <a
+                      href={mergeFcLinks[key]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`MERGE FC: ${label}`}
+                      class={i === 0
+                        ? 'rounded-2xl bg-lime-500 px-5 py-3 font-display text-base font-medium text-space-950 transition-all hover:scale-105 hover:bg-lime-400'
+                        : 'rounded-2xl border border-white/15 bg-white/5 px-5 py-3 font-display text-base font-medium text-white transition-all hover:scale-105 hover:bg-white/10'}
+                    >
+                      {label}
+                    </a>
+                  ))}
               </div>
             </div>
           </div>
@@ -273,25 +355,31 @@ const games = [
               <p class="text-slate-300 text-sm leading-relaxed flex-1 mb-5">{game.description}</p>
 
               <!-- Footer row -->
-              <div class="flex items-center justify-between pt-4 border-t border-white/5">
-                <!-- Platforms -->
-                <div class="flex gap-1.5 flex-wrap">
-                  {game.platforms.map((p) => (
-                    <span class="text-xs text-slate-500 bg-white/5 px-2 py-0.5 rounded-md">{p}</span>
-                  ))}
+              <div class="pt-4 border-t border-white/5">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                  <div class="flex gap-1.5 flex-wrap">
+                    {game.platforms.map((p) => (
+                      <span class="text-xs text-slate-500 bg-white/5 px-2 py-0.5 rounded-md">{p}</span>
+                    ))}
+                  </div>
+                  <span class={`text-xs font-medium whitespace-nowrap ${game.statusColor}`}>{game.status}</span>
                 </div>
-                <!-- Play link or status -->
-                {game.url ? (
-                  <a
-                    href={game.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class={`text-xs font-medium px-3 py-1.5 rounded-lg border ${game.badgeColor} hover:brightness-125 transition-all`}
-                  >
-                    Play →
-                  </a>
-                ) : (
-                  <span class={`text-xs font-medium ${game.statusColor}`}>{game.status}</span>
+                {game.links && (
+                  <div class="flex gap-2 flex-wrap">
+                    {linkLabels
+                      .filter(({ key }) => game.links?.[key])
+                      .map(({ key, label }) => (
+                        <a
+                          href={game.links![key]}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${game.name}: ${label}`}
+                          class={`text-xs font-medium px-3 py-1.5 rounded-lg border ${game.badgeColor} hover:brightness-125 transition-all`}
+                        >
+                          {label} →
+                        </a>
+                      ))}
+                  </div>
                 )}
               </div>
             </div>

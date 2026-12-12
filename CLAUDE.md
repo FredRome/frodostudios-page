@@ -29,7 +29,7 @@ Single-page Astro site with Tailwind CSS. Fully static (`output: "static"`, no s
 
 ## Game Cards
 
-The three games are defined as a typed array in `index.astro`. Each game object controls its card's gradient header, badge color, border, and glow independently. To add or update a game, edit the `games` array — no separate component file needed.
+The games are defined as a typed array in `index.astro`. Each game object controls its card's gradient header, badge color, border, and glow independently. To add or update a game, edit the `games` array — no separate component file needed.
 
 ## Deployment
 
