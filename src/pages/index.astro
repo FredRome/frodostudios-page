@@ -2,7 +2,25 @@
 import Layout from '../layouts/Layout.astro';
 import logo from '../../image.png';
 
+const logoSrc = typeof logo === 'string' ? logo : logo.src;
+
 const games = [
+  {
+    id: 'merge-fc',
+    name: 'MERGE FC',
+    genre: 'Sports Strategy',
+    tagline: 'Merge your team to the top',
+    description:
+      'A fast football merge game where every stronger player changes the match. Build chemistry, watch shots and saves play out, climb weekly leagues, and win through smart play — never pay-to-win.',
+    platforms: ['Android'],
+    status: 'In Development',
+    statusColor: 'text-lime-400',
+    screenshot: '/games/mergefc/merge.png',
+    screenshotAlt: 'MERGE FC merge screen showing matching football players',
+    borderColor: 'border-lime-500/30',
+    glowColor: 'hover:shadow-lime-500/20',
+    badgeColor: 'bg-lime-500/20 text-lime-300 border-lime-500/30',
+  },
   {
     id: 'broken-crown',
     name: 'The Broken Crown',
@@ -19,6 +37,23 @@ const games = [
     borderColor: 'border-violet-500/30',
     glowColor: 'hover:shadow-violet-500/20',
     badgeColor: 'bg-violet-500/20 text-violet-300 border-violet-500/30',
+  },
+  {
+    id: 'project-bastion',
+    name: 'Project Bastion',
+    genre: 'Action Tower Defense',
+    tagline: 'Fight, build and hold the crystal',
+    description:
+      'A third-person action tower defense. Fight as a knight beside your towers, combine frost, fire, lightning and cannon fire into synergies, and pick a new boon after every wave.',
+    platforms: ['Web', 'Mobile'],
+    status: 'Playable Demo',
+    statusColor: 'text-sky-400',
+    screenshot: '/games/bastion-screen.jpg',
+    screenshotAlt: 'Project Bastion key art: a knight defending a glowing crystal with towers',
+    url: 'https://bastion.frodostudios.com',
+    borderColor: 'border-sky-500/30',
+    glowColor: 'hover:shadow-sky-500/20',
+    badgeColor: 'bg-sky-500/20 text-sky-300 border-sky-500/30',
   },
   {
     id: 'ljudjakten',
@@ -61,7 +96,7 @@ const games = [
   <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-4 flex items-center justify-between backdrop-blur-md bg-space-900/80 border-b border-white/5">
     <a href="/" class="flex items-center gap-3 group">
       <img
-        src={logo}
+        src={logoSrc}
         alt=""
         class="h-9 w-9 rounded-lg object-cover shadow-lg shadow-violet-500/15 ring-1 ring-white/10"
       />
@@ -117,7 +152,7 @@ const games = [
       </div>
 
       <img
-        src={logo}
+        src={logoSrc}
         alt="FrodoStudios logo"
         class="mx-auto mb-8 w-[min(78vw,32rem)] drop-shadow-[0_0_32px_rgba(245,158,11,0.35)]"
       />
@@ -146,6 +181,63 @@ const games = [
   <!-- Games -->
   <section id="games" class="py-24 px-6 bg-space-900">
     <div class="max-w-6xl mx-auto">
+      <section class="mb-24 overflow-hidden rounded-[2rem] border border-lime-400/25 bg-space-950 shadow-2xl shadow-lime-950/30">
+        <div class="grid lg:grid-cols-[1.05fr_0.95fr]">
+          <div class="relative min-h-[22rem] overflow-hidden bg-[#3f9656] lg:min-h-[28rem]">
+            <img
+              src="/games/mergefc/feature.png"
+              alt="MERGE FC feature art with chibi football players"
+              class="absolute inset-0 h-full w-full object-contain object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-space-950 via-space-950/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-space-950/5 lg:to-space-950"></div>
+            <div class="absolute left-6 top-6 rounded-full border border-white/25 bg-space-950/70 px-4 py-2 text-sm font-semibold text-lime-200 backdrop-blur-md">
+              New game
+            </div>
+          </div>
+
+          <div class="relative flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-12">
+            <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_20%,rgba(132,204,22,0.16),transparent_32%),radial-gradient(circle_at_85%_75%,rgba(250,204,21,0.10),transparent_30%)]"></div>
+            <div class="relative">
+              <p class="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-lime-300">Best one yet</p>
+              <h2 class="font-display text-5xl font-semibold leading-none text-white sm:text-6xl">MERGE FC</h2>
+              <p class="mt-5 max-w-xl text-xl leading-relaxed text-slate-300">
+                Merge players, build chemistry, and send your club up the weekly league table.
+              </p>
+              <p class="mt-4 max-w-xl text-slate-400 leading-relaxed">
+                The loop is instant: merge two matching players, press play, watch a quick football match unfold shot by shot, then use the rewards to make the team stronger.
+              </p>
+
+              <div class="mt-8 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                  <p class="font-display text-2xl text-white">Merge</p>
+                  <p class="mt-1 text-sm text-slate-400">Same number, stronger player.</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                  <p class="font-display text-2xl text-white">Match</p>
+                  <p class="mt-1 text-sm text-slate-400">Goals, saves, and upsets play out live.</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                  <p class="font-display text-2xl text-white">League</p>
+                  <p class="mt-1 text-sm text-slate-400">Compete against clubs from your week.</p>
+                </div>
+              </div>
+
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <span class="rounded-full border border-lime-400/30 bg-lime-400/10 px-4 py-2 text-sm font-medium text-lime-200">
+                  No pay-to-win
+                </span>
+                <span class="rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-sm font-medium text-amber-200">
+                  Legendary players
+                </span>
+                <span class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300">
+                  Android in development
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div class="text-center mb-16">
         <h2 class="font-display text-4xl sm:text-5xl font-semibold text-white mb-4">Our Games</h2>
         <p class="text-slate-400 text-lg max-w-lg mx-auto">
@@ -153,7 +245,7 @@ const games = [
         </p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {games.map((game) => (
           <article
             class={`relative rounded-2xl border ${game.borderColor} bg-space-800 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl ${game.glowColor} flex flex-col`}
@@ -245,7 +337,7 @@ const games = [
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <a href="/" class="flex items-center gap-3 group">
         <img
-          src={logo}
+          src={logoSrc}
           alt=""
           class="h-8 w-8 rounded-lg object-cover shadow-lg shadow-violet-500/10 ring-1 ring-white/10"
         />
