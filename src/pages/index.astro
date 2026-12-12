@@ -1,8 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import logo from '../../image.png';
-
-const logoSrc = typeof logo === 'string' ? logo : logo.src;
+const logoHorizontal = '/brand/frodostudios-logo-horizontal-color.svg';
+const logoStacked = '/brand/frodostudios-logo-stacked-color.svg';
 
 type StoreLinks = { web?: string; android?: string; ios?: string };
 
@@ -161,15 +160,8 @@ const games: {
 <Layout>
   <!-- Nav -->
   <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-4 flex items-center justify-between backdrop-blur-md bg-space-900/80 border-b border-white/5">
-    <a href="/" class="flex items-center gap-3 group">
-      <img
-        src={logoSrc}
-        alt=""
-        class="h-9 w-9 rounded-lg object-cover shadow-lg shadow-violet-500/15 ring-1 ring-white/10"
-      />
-      <span class="text-2xl font-display font-semibold text-white tracking-wide group-hover:text-violet-300 transition-colors">
-        Frodo<span class="text-violet-400">Studios</span>
-      </span>
+    <a href="/" class="flex items-center transition-opacity hover:opacity-80">
+      <img src={logoHorizontal} alt="FrodoStudios" class="h-9 w-auto" width="176" height="36" />
     </a>
     <a
       href="#games"
@@ -219,9 +211,9 @@ const games: {
       </div>
 
       <img
-        src={logoSrc}
+        src={logoStacked}
         alt="FrodoStudios logo"
-        class="mx-auto mb-8 w-[min(78vw,32rem)] drop-shadow-[0_0_32px_rgba(245,158,11,0.35)]"
+        class="mx-auto mb-10 w-[min(64vw,20rem)]"
       />
 
       <h1 class="sr-only">FrodoStudios</h1>
@@ -423,15 +415,8 @@ const games: {
   <!-- Footer -->
   <footer class="py-10 px-6 bg-space-900 border-t border-white/5">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-3 group">
-        <img
-          src={logoSrc}
-          alt=""
-          class="h-8 w-8 rounded-lg object-cover shadow-lg shadow-violet-500/10 ring-1 ring-white/10"
-        />
-        <span class="font-display text-lg font-medium text-white group-hover:text-violet-300 transition-colors">
-          Frodo<span class="text-violet-400">Studios</span>
-        </span>
+      <a href="/" class="flex items-center transition-opacity hover:opacity-80">
+        <img src={logoHorizontal} alt="FrodoStudios" class="h-8 w-auto" width="156" height="32" />
       </a>
       <p class="text-slate-500 text-sm text-center">
         <a href="/brand" class="hover:text-violet-300 transition-colors">Brand assets</a>
