@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0818">
+    <meta name="description" content="Ett rymdrace med engelska kommandon över radion.">
+    <title>Rocket Racers</title>
+    <script type="module" crossorigin src="/rocket-racers/assets/index-C7ASxWoE.js"></script>
+    <link rel="stylesheet" crossorigin href="/rocket-racers/assets/index-fMl7VsRw.css">
+  </head>
+  <body>
+    <main class="arcade">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>ROCKET <b>RACERS</b></span></div>
+        <div class="top-actions">
+          <button type="button" class="quiet" id="sound" aria-pressed="true"><span aria-hidden="true">◖))</span> Ljud</button>
+          <button type="button" class="quiet square" id="fullscreen" aria-label="Helskärm" title="Helskärm (F)">⛶</button>
+        </div>
+      </header>
+
+      <section class="machine" aria-label="Rocket Racers">
+        <div class="trackbar">
+          <div class="track-label"><i></i><strong>MOON CIRCUIT</strong><span> / </span><span>Månbanan</span></div>
+          <div id="track-status">1 VARV</div>
+        </div>
+        <div class="arena">
+          <canvas id="track" aria-label="Rymdbana med tre filer"></canvas>
+          <div class="intro" id="intro">
+            <div class="intro-content">
+              <p class="eyebrow"><span aria-hidden="true">✦</span> MOON CIRCUIT</p>
+              <h1 lang="en">ROCKET<span>RACERS</span></h1>
+              <p class="intro-copy">Styr raketen, väj för hinder och lyssna på radion för att hitta boostportarna.</p>
+              <button type="button" id="start-btn" class="launch"><span aria-hidden="true">▶</span> Starta racet</button>
+            </div>
+          </div>
+          <div class="race-hud" id="race-hud" hidden>
+            <div class="hud-row">
+              <div class="meter"><span>VARV</span><div class="progress"><div id="progress"></div></div></div>
+              <strong id="clock">00:00</strong>
+              <button type="button" class="quiet square" id="pause" aria-label="Pausa" title="Pausa (P)">Ⅱ</button>
+            </div>
+            <div class="radio" id="radio" hidden>
+              <div class="radio-icon" id="radio-icon" aria-hidden="true">▥</div>
+              <div class="radio-text"><span>RADIO</span><strong id="cue" lang="en">Go left!</strong><small id="translation" hidden></small></div>
+              <button type="button" id="replay" class="quiet" aria-label="Spela upp igen" title="Spela upp igen (R)">↻</button>
+              <button type="button" id="hint" class="quiet" aria-label="Visa på svenska" title="Visa på svenska (H)">SV</button>
+            </div>
+            <div class="flash" id="flash" aria-live="polite"></div>
+            <div class="energy"><span aria-hidden="true">ϟ</span> <b id="energy">0</b> BOOST</div>
+          </div>
+          <div class="overlay" id="overlay" hidden>
+            <div class="dialog">
+              <p class="eyebrow" id="result-label">MOON CIRCUIT</p>
+              <h2 id="result-title"></h2>
+              <p id="result-detail"></p>
+              <div class="dialog-actions">
+                <button type="button" id="continue" class="launch"></button>
+                <button type="button" id="home" class="quiet">Till start</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="controls" aria-label="Spelkontroller">
+          <div class="control"><div class="key-group"><button type="button" data-action="left" aria-label="Vänster">←</button><button type="button" data-action="right" aria-label="Höger">→</button></div><span>Styr</span></div>
+          <div class="control"><div class="key-group"><button type="button" data-action="up" aria-label="Lyft">↑</button></div><span>Lyft</span></div>
+          <div class="control"><div class="key-group"><button type="button" data-action="boost" aria-label="Boost">ϟ <span>Space</span></button></div><span>Boost</span></div>
+          <div class="best"><span aria-hidden="true">🏁</span> Bästa tid <strong id="best">—</strong></div>
+        </footer>
+      </section>
+      <p class="footnote"><span aria-hidden="true">◖))</span> Lyssna på engelska. Tryck <b>SV</b> vid radion om du vill ha hjälp.</p>
+    </main>
+  </body>
+</html>
