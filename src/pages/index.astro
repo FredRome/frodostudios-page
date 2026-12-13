@@ -128,6 +128,24 @@ const games: {
     badgeColor: 'bg-teal-500/20 text-teal-300 border-teal-500/30',
   },
   {
+    id: 'playpatch',
+    learning: true,
+    name: 'Playpatch',
+    genre: 'Learning Adventures',
+    tagline: 'Choose a trail and play one game at a time',
+    description:
+      'Follow five guided adventures through maths, stories, nature, science, and everyday puzzles. Play in Swedish or English, with your next stop saved in this browser. Free, with no account required.',
+    platforms: ['Web'],
+    status: 'Available Now',
+    statusColor: 'text-emerald-400',
+    screenshot: '/games/playpatch-fox.webp',
+    screenshotAlt: 'Playpatch’s fox reads a book in a green meadow',
+    links: { web: '/learning/' },
+    borderColor: 'border-emerald-500/30',
+    glowColor: 'hover:shadow-emerald-500/20',
+    badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+  },
+  {
     id: 'ljudjakten',
     learning: true,
     name: 'Ljudjakten',
@@ -158,7 +176,7 @@ const games: {
     statusColor: 'text-emerald-400',
     screenshot: '/games/animal-rescue-round.webp',
     screenshotAlt: 'Djurräddarna asks for the English name of a rabbit beneath the forest trail',
-    links: { web: 'https://romehed.com/learning/#play/animal-rescue' },
+    links: { web: '/learning/#play/animal-rescue' },
     borderColor: 'border-emerald-500/30',
     glowColor: 'hover:shadow-emerald-500/20',
     badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
@@ -223,7 +241,7 @@ const catalogs = [
   {
     id: 'learning-games',
     title: 'Learning Games',
-    description: 'English vocabulary, listening, and Swedish speech practice for children.',
+    description: 'School adventures, English vocabulary, and Swedish speech practice for children.',
     games: games.filter((game) => game.learning),
   },
 ];
