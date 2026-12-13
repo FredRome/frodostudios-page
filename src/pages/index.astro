@@ -12,6 +12,9 @@ const linkLabels: { key: keyof StoreLinks; label: string }[] = [
   { key: 'ios', label: 'App Store' },
 ];
 
+const mergeFcCover = '/games/mergefc/cover.webp';
+const mergeFcCoverAlt = 'MERGE FC cover art with illustrated footballers in blue kits';
+
 const mergeFcLinks: StoreLinks = {
   web: 'https://mergefc.grundur.com/?ref=frodostudios',
   android: 'https://play.google.com/store/apps/details?id=com.romehed.mergefc',
@@ -45,8 +48,8 @@ const games: {
     platforms: ['iOS', 'Android', 'Web'],
     status: 'Out Now',
     statusColor: 'text-lime-400',
-    screenshot: '/games/mergefc/squad.webp',
-    screenshotAlt: 'Numbered MERGE FC players lined up on the squad screen',
+    screenshot: mergeFcCover,
+    screenshotAlt: mergeFcCoverAlt,
     links: mergeFcLinks,
     borderColor: 'border-lime-500/30',
     glowColor: 'hover:shadow-lime-500/20',
@@ -312,10 +315,10 @@ const catalogs = [
     <div class="max-w-6xl mx-auto">
       <section class="mb-24 overflow-hidden rounded-[2rem] border border-lime-400/25 bg-space-950 shadow-2xl shadow-lime-950/30">
         <div class="grid lg:grid-cols-[1.05fr_0.95fr]">
-          <div class="relative min-h-[22rem] overflow-hidden bg-[#3f9656] lg:min-h-[28rem]">
+          <div class="relative aspect-[1024/500] overflow-hidden bg-[#111a30] lg:aspect-auto lg:min-h-[28rem]">
             <img
-              src="/games/mergefc/feature.png"
-              alt="MERGE FC feature art with chibi football players"
+              src={mergeFcCover}
+              alt={mergeFcCoverAlt}
               class="absolute inset-0 h-full w-full object-contain object-center"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-space-950 via-space-950/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-space-950/5 lg:to-space-950"></div>
@@ -397,7 +400,12 @@ const catalogs = [
                     src={game.screenshot}
                     alt={game.screenshotAlt}
                     loading="lazy"
-                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    class:list={[
+                      'w-full h-full',
+                      game.screenshot === mergeFcCover
+                        ? 'object-contain bg-[#111a30]'
+                        : 'object-cover transition-transform duration-500 group-hover:scale-105',
+                    ]}
                   />
                 </div>
 
