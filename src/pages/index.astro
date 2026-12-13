@@ -20,6 +20,7 @@ const mergeFcLinks: StoreLinks = {
 
 const games: {
   id: string;
+  learning?: boolean;
   name: string;
   genre: string;
   tagline: string;
@@ -38,14 +39,14 @@ const games: {
     id: 'merge-fc',
     name: 'MERGE FC',
     genre: 'Sports Strategy',
-    tagline: 'Merge your team to the top',
+    tagline: 'Build a club and climb the league',
     description:
-      'A fast football merge game where every stronger player changes the match. Build chemistry, watch shots and saves play out, climb weekly leagues, and win through smart play — never pay-to-win.',
+      'Merge matching players to strengthen your squad, pick a tactic for the next fixture, and watch the match play out. Climb the weekly league or send a friend a link to take on your team.',
     platforms: ['iOS', 'Android', 'Web'],
     status: 'Out Now',
     statusColor: 'text-lime-400',
-    screenshot: '/games/mergefc/merge.png',
-    screenshotAlt: 'MERGE FC merge screen showing matching football players',
+    screenshot: '/games/mergefc/squad.webp',
+    screenshotAlt: 'Numbered MERGE FC players lined up on the squad screen',
     links: mergeFcLinks,
     borderColor: 'border-lime-500/30',
     glowColor: 'hover:shadow-lime-500/20',
@@ -55,14 +56,14 @@ const games: {
     id: 'broken-crown',
     name: 'The Broken Crown',
     genre: 'Strategy',
-    tagline: 'A dark fantasy tower defense campaign',
+    tagline: 'Hold the gate, then march north',
     description:
-      'Defend your realm in a war of succession. Command towers of steel, fire, and frost across an unfolding story-driven campaign with real depth — no pay-to-win, just strategy.',
+      'In the mobile campaign, pair towers for combos and fight alongside heroes across 20 Siege Nights. Upgrade the Keep, march north to face the Frost Marshal, or take on a fresh Daily Siege.',
     platforms: ['iOS', 'Android', 'Web'],
     status: 'Out Now',
     statusColor: 'text-emerald-400',
-    screenshot: '/games/tdgame-screen.png',
-    screenshotAlt: 'The Broken Crown campaign screen showing Chapter 1 levels',
+    screenshot: '/games/broken-crown-northern-march.webp',
+    screenshotAlt: 'Towers defend a winding road through The Broken Crown’s snowy Northern March',
     links: {
       web: 'https://game.frodostudios.com',
       android: 'https://play.google.com/store/apps/details?id=com.brokencrown.towerdefense',
@@ -78,12 +79,12 @@ const games: {
     genre: 'Action Tower Defense',
     tagline: 'Fight, build and hold the crystal',
     description:
-      'A third-person action tower defense. Fight as a knight beside your towers, combine frost, fire, lightning and cannon fire into synergies, and pick a new boon after every wave.',
+      'Fight as a knight while your towers hold the lanes. Combine elements for stronger attacks, pick a boon after each wave, and defend the crystal through ten waves and a boss fight.',
     platforms: ['Web'],
     status: 'Playable Demo',
     statusColor: 'text-sky-400',
-    screenshot: '/games/bastion-screen.jpg',
-    screenshotAlt: 'Project Bastion key art: a knight defending a glowing crystal with towers',
+    screenshot: '/games/project-bastion-wave.webp',
+    screenshotAlt: 'Project Bastion battlefield with a knight beside the path and tower pads',
     links: { web: 'https://bastion.frodostudios.com' },
     borderColor: 'border-sky-500/30',
     glowColor: 'hover:shadow-sky-500/20',
@@ -95,13 +96,13 @@ const games: {
     genre: 'Merge Tower Defense',
     tagline: 'Tidepool defense with a crab army',
     description:
-      'Summon and merge crabs, jellyfish and octopuses to hold the tidepool against waves of litter and sea monsters. Quick runs, big bosses, and plenty of heroes to unlock.',
+      'Summon and merge sea creatures to protect your eggs. Build a stronger lineup of crabs, jellyfish, and octopuses as waves of litter and sea monsters roll in.',
     platforms: ['Web'],
     status: 'Playable Demo',
     statusColor: 'text-teal-400',
-    screenshot: '/games/pinchpoint-screen.png',
-    screenshotAlt: 'Pinch Point cover art: a cartoon crab with sea creatures and angry litter',
-    links: { web: 'https://frodostudios.com/pinchpoint' },
+    screenshot: '/games/pinch-point-board.webp',
+    screenshotAlt: 'Pinch Point defense board with sea creatures and a nest of eggs',
+    links: { web: 'https://frodostudios.com/pinchpoint/' },
     borderColor: 'border-teal-500/30',
     glowColor: 'hover:shadow-teal-500/20',
     badgeColor: 'bg-teal-500/20 text-teal-300 border-teal-500/30',
@@ -112,7 +113,7 @@ const games: {
     genre: 'Salvage Adventure',
     tagline: 'Restore a harbor one tide at a time',
     description:
-      'Pilot a salvage boat, winch up lost cargo, and upgrade your gear as you restore Fishing Pier and Flooded Market. Time the tide for a shortcut or tow the long way home.',
+      'Winch lost cargo out of the shallows and tow it home to restore Fishing Pier and Flooded Market. Upgrade your boat and use low tide to cross the shallows.',
     platforms: ['Web'],
     status: 'Playable Demo',
     statusColor: 'text-teal-400',
@@ -125,16 +126,17 @@ const games: {
   },
   {
     id: 'ljudjakten',
+    learning: true,
     name: 'Ljudjakten',
     genre: 'Speech Therapy',
     tagline: 'A Swedish speech-practice game',
     description:
-      'Designed with speech therapists for children aged 5+. A three-phase therapy workflow — listen, sort, say — that makes practice feel like play. Works offline as a PWA.',
+      'Pick a Swedish speech sound and practise it through listening, sorting, speaking, and memory review. Includes guided practice and a follow-up view for adults.',
     platforms: ['Web', 'PWA'],
     status: 'Available Now',
     statusColor: 'text-emerald-400',
-    screenshot: '/games/ljudjakten-screen.png',
-    screenshotAlt: 'Ljudjakten home screen on mobile',
+    screenshot: '/games/ljudjakten-listening.webp',
+    screenshotAlt: 'Ljudjakten listening round with R and J/L as the two answers',
     links: { web: 'https://www.ljudjakten.se' },
     borderColor: 'border-orange-500/30',
     glowColor: 'hover:shadow-orange-500/20',
@@ -142,16 +144,17 @@ const games: {
   },
   {
     id: 'animal-rescue',
+    learning: true,
     name: 'Djurräddarna',
     genre: 'Language Learning',
     tagline: 'Help five lost animals find their way home',
     description:
-      'Match animal pictures to English words, then listen to short sentences to find the right animal. A free forest adventure for Swedish-speaking children aged 7–9.',
+      'Match animal pictures to English words, then listen to short sentences and pick the right animal. A free Playpatch game for ages 7–9 with no account required.',
     platforms: ['Web'],
     status: 'Available Now',
     statusColor: 'text-emerald-400',
-    screenshot: '/games/animal-rescue.webp',
-    screenshotAlt: 'An illustrated forest trail leading to a small wooden cottage',
+    screenshot: '/games/animal-rescue-round.webp',
+    screenshotAlt: 'Djurräddarna asks for the English name of a rabbit beneath the forest trail',
     links: { web: 'https://romehed.com/learning/#play/animal-rescue' },
     borderColor: 'border-emerald-500/30',
     glowColor: 'hover:shadow-emerald-500/20',
@@ -159,16 +162,17 @@ const games: {
   },
   {
     id: 'rocket-racers',
+    learning: true,
     name: 'Rocket Racers',
     genre: 'Arcade Racing',
-    tagline: 'Race through space and pick up English as you fly',
+    tagline: 'Follow English radio calls on the Moon Circuit',
     description:
-      'Dodge rocks, hit boost gates, and chase your best time. An English-speaking radio guides young racers around the Moon Circuit, with Swedish hints one tap away.',
+      'Steer, lift, and boost by following spoken English directions. Replay radio calls or tap SV for a Swedish hint, then race against the ghost of your fastest lap.',
     platforms: ['Web'],
     status: 'Playable Demo',
     statusColor: 'text-cyan-400',
-    screenshot: '/games/rocket-racers-screen.webp',
-    screenshotAlt: 'A rocket approaching a glowing boost gate on the Moon Circuit',
+    screenshot: '/games/rocket-racers-radio.webp',
+    screenshotAlt: 'A rocket races toward a boost gate as the radio says “Go right!”',
     links: { web: '/rocket-racers/' },
     borderColor: 'border-cyan-500/30',
     glowColor: 'hover:shadow-cyan-500/20',
@@ -180,8 +184,8 @@ const games: {
     genre: 'Action RPG',
     tagline: 'Lead a party, grow your guild',
     description:
-      'A mobile RPG campaign with three heroes and loyal companions. Fight real-time battles with cleaves, guards and dodges, make choices that change the guild, and set out on compact expeditions.',
-    platforms: ['iOS', 'Android', 'Web'],
+      'Choose one of three heroes, recruit companions, and take them into real-time battles. Return to the guild between expeditions to make choices that shape its story.',
+    platforms: ['Web'],
     status: 'Web Beta',
     statusColor: 'text-rose-400',
     screenshot: '/games/livingguild-screen.jpg',
@@ -193,35 +197,48 @@ const games: {
   },
   {
     id: 'english-quest',
+    learning: true,
     name: 'English Quest',
     genre: 'Language Learning',
-    tagline: 'English vocabulary for Swedish kids',
+    tagline: 'Learn English words through short quests',
     description:
-      'Swedish children aged 7–9 explore three colorful worlds — animals, colors, and food — learning English words through pictures, sounds, and rewards. No reading required.',
+      'Practise English vocabulary through word matching, listening, and spelling. Follow a quest map, earn rewards, and help your pet grow as you play.',
     platforms: ['Web'],
     status: 'Coming Soon',
     statusColor: 'text-amber-400',
-    screenshot: '/games/swenglish-screen.png',
-    screenshotAlt: 'English Quest quiz screen showing a dog picture with answer choices',
+    screenshot: '/games/english-quest-heroes.webp',
+    screenshotAlt: 'English Quest hero picker with Scout and the pet Nova',
     borderColor: 'border-cyan-500/30',
     glowColor: 'hover:shadow-cyan-500/20',
     badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
+  },
+];
+
+const catalogs = [
+  { title: 'Our Games', games: games.filter((game) => !game.learning) },
+  {
+    id: 'learning-games',
+    title: 'Learning Games',
+    description: 'English vocabulary, listening, and Swedish speech practice for children.',
+    games: games.filter((game) => game.learning),
   },
 ];
 ---
 
 <Layout image="/og-image.png">
   <!-- Nav -->
-  <nav class="fixed top-0 left-0 right-0 z-50 px-6 py-4 flex items-center justify-between backdrop-blur-md bg-space-900/80 border-b border-white/5">
+  <nav class="fixed top-0 left-0 right-0 z-50 px-3 py-4 sm:px-6 flex items-center justify-between backdrop-blur-md bg-space-900/80 border-b border-white/5">
     <a href="/" class="flex items-center transition-opacity hover:opacity-80">
-      <img src={logoHorizontal} alt="FrodoStudios" class="h-9 w-auto" width="176" height="36" />
+      <img src={logoHorizontal} alt="FrodoStudios" class="h-6 w-auto sm:h-9" width="176" height="36" />
     </a>
-    <a
-      href="#games"
-      class="text-sm font-medium text-slate-400 hover:text-white transition-colors px-4 py-2 rounded-full hover:bg-white/5"
-    >
-      Our Games
-    </a>
+    <div class="flex gap-1">
+      <a href="#games" class="whitespace-nowrap rounded-full px-2 py-2 text-xs font-medium text-slate-400 transition-colors hover:bg-white/5 hover:text-white sm:px-4 sm:text-sm">
+        Our Games
+      </a>
+      <a href="#learning-games" class="whitespace-nowrap rounded-full px-2 py-2 text-xs font-medium text-slate-400 transition-colors hover:bg-white/5 hover:text-white sm:px-4 sm:text-sm">
+        Learning Games
+      </a>
+    </div>
   </nav>
 
   <!-- Hero -->
@@ -291,7 +308,7 @@ const games: {
   </section>
 
   <!-- Games -->
-  <section id="games" class="py-24 px-6 bg-space-900">
+  <section id="games" class="scroll-mt-20 py-24 px-6 bg-space-900">
     <div class="max-w-6xl mx-auto">
       <section class="mb-24 overflow-hidden rounded-[2rem] border border-lime-400/25 bg-space-950 shadow-2xl shadow-lime-950/30">
         <div class="grid lg:grid-cols-[1.05fr_0.95fr]">
@@ -302,9 +319,6 @@ const games: {
               class="absolute inset-0 h-full w-full object-contain object-center"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-space-950 via-space-950/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-space-950/5 lg:to-space-950"></div>
-            <div class="absolute left-6 top-6 rounded-full border border-white/25 bg-space-950/70 px-4 py-2 text-sm font-semibold text-lime-200 backdrop-blur-md">
-              New game
-            </div>
           </div>
 
           <div class="relative flex flex-col justify-center px-6 py-12 sm:px-10 lg:px-12">
@@ -316,7 +330,7 @@ const games: {
                 Merge players, build chemistry, and send your club up the weekly league table.
               </p>
               <p class="mt-4 max-w-xl text-slate-400 leading-relaxed">
-                The loop is instant: merge two matching players, press play, watch a quick football match unfold shot by shot, then use the rewards to make the team stronger.
+                Merge two players with the same number, choose a tactic for the next opponent, and watch the match unfold shot by shot. Use your rewards to strengthen the squad for the next fixture.
               </p>
 
               <div class="mt-8 grid gap-3 sm:grid-cols-3">
@@ -330,7 +344,7 @@ const games: {
                 </div>
                 <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
                   <p class="font-display text-2xl text-white">League</p>
-                  <p class="mt-1 text-sm text-slate-400">Compete against clubs from your week.</p>
+                  <p class="mt-1 text-sm text-slate-400">Climb the weekly table or challenge a friend.</p>
                 </div>
               </div>
 
@@ -365,72 +379,73 @@ const games: {
         </div>
       </section>
 
-      <div class="text-center mb-16">
-        <h2 class="font-display text-4xl sm:text-5xl font-semibold text-white mb-4">Our Games</h2>
-        <p class="text-slate-400 text-lg max-w-lg mx-auto">
-          From epic strategy to language learning, we build games that are genuinely fun to play.
-        </p>
-      </div>
+      {catalogs.map((catalog) => (
+        <section id={catalog.id} class="scroll-mt-24 [&+section]:mt-24">
+          <div class="text-center mb-10">
+            <h2 class="font-display text-4xl sm:text-5xl font-semibold text-white mb-4">{catalog.title}</h2>
+            {catalog.description && <p class="text-slate-400 text-lg max-w-lg mx-auto">{catalog.description}</p>}
+          </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {games.map((game) => (
-          <article
-            class={`relative rounded-2xl border ${game.borderColor} bg-space-800 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl ${game.glowColor} flex flex-col`}
-          >
-            <!-- Card screenshot -->
-            <div class="h-48 relative overflow-hidden bg-space-700">
-              <img
-                src={game.screenshot}
-                alt={game.screenshotAlt}
-                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-              />
-              <!-- Bottom fade into card body -->
-              <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-space-800 to-transparent"></div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-6 flex flex-col flex-1">
-              <!-- Genre badge -->
-              <span class={`self-start text-xs font-medium px-3 py-1 rounded-full border ${game.badgeColor} mb-3`}>
-                {game.genre}
-              </span>
-
-              <h3 class="font-display text-2xl font-semibold text-white mb-1">{game.name}</h3>
-              <p class="text-sm text-slate-400 mb-3 italic">{game.tagline}</p>
-              <p class="text-slate-300 text-sm leading-relaxed flex-1 mb-5">{game.description}</p>
-
-              <!-- Footer row -->
-              <div class="pt-4 border-t border-white/5">
-                <div class="flex items-center justify-between gap-3 mb-3">
-                  <div class="flex gap-1.5 flex-wrap">
-                    {game.platforms.map((p) => (
-                      <span class="text-xs text-slate-500 bg-white/5 px-2 py-0.5 rounded-md">{p}</span>
-                    ))}
-                  </div>
-                  <span class={`text-xs font-medium whitespace-nowrap ${game.statusColor}`}>{game.status}</span>
+          <div class:list={['grid gap-6 sm:grid-cols-2 lg:grid-cols-3', catalog.id && 'xl:grid-cols-4']}>
+            {catalog.games.map((game) => (
+              <article
+                class={`relative rounded-2xl border ${game.borderColor} bg-space-800 overflow-hidden group transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl ${game.glowColor} flex flex-col`}
+              >
+                <!-- Card screenshot -->
+                <div class="aspect-video relative overflow-hidden bg-space-700">
+                  <img
+                    src={game.screenshot}
+                    alt={game.screenshotAlt}
+                    loading="lazy"
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
-                {game.links && (
-                  <div class="flex gap-2 flex-wrap">
-                    {linkLabels
-                      .filter(({ key }) => game.links?.[key])
-                      .map(({ key, label }) => (
-                        <a
-                          href={game.links![key]}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${game.name}: ${label}`}
-                          class={`text-xs font-medium px-3 py-1.5 rounded-lg border ${game.badgeColor} hover:brightness-125 transition-all`}
-                        >
-                          {label} →
-                        </a>
-                      ))}
+
+                <!-- Content -->
+                <div class="p-6 flex flex-col flex-1">
+                  <!-- Genre badge -->
+                  <span class={`self-start text-xs font-medium px-3 py-1 rounded-full border ${game.badgeColor} mb-3`}>
+                    {game.genre}
+                  </span>
+
+                  <h3 class="font-display text-2xl font-semibold text-white mb-1">{game.name}</h3>
+                  <p class="text-sm text-slate-400 mb-3 italic">{game.tagline}</p>
+                  <p class="text-slate-300 text-sm leading-relaxed flex-1 mb-5">{game.description}</p>
+
+                  <!-- Footer row -->
+                  <div class="pt-4 border-t border-white/5">
+                    <div class="flex items-center justify-between gap-3 mb-3">
+                      <div class="flex gap-1.5 flex-wrap">
+                        {game.platforms.map((p) => (
+                          <span class="text-xs text-slate-500 bg-white/5 px-2 py-0.5 rounded-md">{p}</span>
+                        ))}
+                      </div>
+                      <span class={`text-xs font-medium whitespace-nowrap ${game.statusColor}`}>{game.status}</span>
+                    </div>
+                    {game.links && (
+                      <div class="flex gap-2 flex-wrap">
+                        {linkLabels
+                          .filter(({ key }) => game.links?.[key])
+                          .map(({ key, label }) => (
+                            <a
+                              href={game.links![key]}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${game.name}: ${label}`}
+                              class={`text-xs font-medium px-3 py-1.5 rounded-lg border ${game.badgeColor} hover:brightness-125 transition-all`}
+                            >
+                              {label} →
+                            </a>
+                          ))}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   </section>
 
