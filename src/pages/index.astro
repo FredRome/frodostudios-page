@@ -12,6 +12,8 @@ const linkLabels: { key: keyof StoreLinks; label: string }[] = [
   { key: 'ios', label: 'App Store' },
 ];
 
+const cardAction = 'after:absolute after:inset-0 after:z-10 after:cursor-pointer focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-violet-400';
+
 const mergeFcCover = '/games/mergefc/cover.webp';
 const mergeFcCoverAlt = 'MERGE FC cover art with illustrated footballers in blue kits';
 
@@ -314,6 +316,7 @@ const catalogs = [
     games: games.filter((game) => game.learning),
   },
 ];
+const storeGames = games.filter(({ links }) => links?.android || links?.ios);
 ---
 
 <Layout image="/og-image.png">
@@ -504,7 +507,19 @@ const catalogs = [
                     {game.genre}
                   </span>
 
-                  <h3 class="font-display text-2xl font-semibold text-white mb-1">{game.name}</h3>
+                  <h3 class="font-display text-2xl font-semibold text-white mb-1">
+                    {storeGames.includes(game) ? (
+                      <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        aria-controls={`platforms-${game.id}`}
+                        data-game-platforms
+                        class={`text-left outline-none ${cardAction}`}
+                      >
+                        {game.name}
+                      </button>
+                    ) : game.name}
+                  </h3>
                   <p class="text-sm text-slate-400 mb-3 italic">{game.tagline}</p>
                   <p class="text-slate-300 text-sm leading-relaxed flex-1 mb-5">{game.description}</p>
 
@@ -528,7 +543,12 @@ const catalogs = [
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`${game.name}: ${label}`}
-                              class={`text-xs font-medium px-3 py-1.5 rounded-lg border ${game.badgeColor} hover:brightness-125 transition-all`}
+                              class:list={[
+                                `text-xs font-medium px-3 py-1.5 rounded-lg border ${game.badgeColor} transition-all`,
+                                storeGames.includes(game)
+                                  ? 'relative z-20 hover:brightness-125'
+                                  : `group-hover:text-white ${cardAction}`,
+                              ]}
                             >
                               {label} →
                             </a>
@@ -544,6 +564,37 @@ const catalogs = [
       ))}
     </div>
   </section>
+
+  {storeGames.map((game) => (
+    <dialog
+      id={`platforms-${game.id}`}
+      aria-labelledby={`platforms-title-${game.id}`}
+      class={`m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border ${game.borderColor} bg-space-800 p-0 text-white shadow-2xl backdrop:bg-space-950/80`}
+    >
+      <div class="p-6">
+        <div class="mb-5 flex items-center justify-between gap-4">
+          <h2 id={`platforms-title-${game.id}`} class="font-display text-2xl font-semibold">{game.name}</h2>
+          <form method="dialog">
+            <button type="submit" class="rounded-lg px-3 py-2 text-sm text-slate-300 hover:bg-white/10 hover:text-white">
+              Close
+            </button>
+          </form>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          {linkLabels.filter(({ key }) => game.links?.[key]).map(({ key, label }) => (
+            <a
+              href={game.links![key]}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`rounded-lg border px-3 py-2.5 text-sm font-medium transition-all hover:brightness-125 ${game.badgeColor}`}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </dialog>
+  ))}
 
   <!-- Feedback -->
   <section class="py-20 px-6 bg-space-900 border-t border-white/5">
@@ -609,3 +660,16 @@ const catalogs = [
     </div>
   </footer>
 </Layout>
+
+<script>
+  for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-game-platforms]')) {
+    const dialog = document.getElementById(trigger.getAttribute('aria-controls') ?? '');
+    if (!(dialog instanceof HTMLDialogElement)) continue;
+
+    trigger.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
+  }
+</script>
