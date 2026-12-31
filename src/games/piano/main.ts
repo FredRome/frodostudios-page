@@ -1,4 +1,4 @@
-import { playNote, setMuted } from './audio';
+import { playNote, prepareAudio, setMuted } from './audio';
 import { lessons, notes } from './lessons';
 
 const get = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -94,18 +94,19 @@ function renderSequence(tones: number[]) {
     const item = document.createElement('li');
     const note = notes.find(note => note.midi === midi)!;
     item.textContent = midi === 72 ? 'C↑' : note.name;
-    if (midi === 72) item.setAttribute('aria-label', note.label);
+    if (midi === 72 || midi < 60) item.setAttribute('aria-label', note.label);
     return item;
   }));
 }
 
 function updateNotes() {
-  const { sequence: tones, phraseLength = tones.length } = currentStep();
+  const { sequence: tones, phraseEnds } = currentStep();
   const isDemo = demoIndex >= 0;
   const current = isDemo ? demoIndex : noteIndex;
-  const phraseStart = Math.floor(Math.min(current, tones.length - 1) / phraseLength) * phraseLength;
+  const phraseEnd = phraseEnds?.find(end => current < end) ?? tones.length;
+  const phraseStart = phraseEnds?.[phraseEnds.indexOf(phraseEnd) - 1] ?? 0;
   if (sequence.dataset.phraseStart !== String(phraseStart)) {
-    renderSequence(tones.slice(phraseStart, phraseStart + phraseLength));
+    renderSequence(tones.slice(phraseStart, phraseEnd));
     sequence.dataset.phraseStart = String(phraseStart);
   }
   [...sequence.children].forEach((item, index) => {
@@ -181,6 +182,13 @@ function renderStep() {
   const step = currentStep();
   noteIndex = 0;
   stopInstruction();
+  const lowRange = !free && Boolean(lesson.lowRange);
+  get('keys').toggleAttribute('data-low-range', lowRange);
+  get('keys').toggleAttribute('data-free', free);
+  keys.forEach(key => {
+    const midi = Number(key.dataset.note);
+    key.hidden = lowRange ? midi > 69 : midi < 60;
+  });
   delete sequence.dataset.phraseStart;
   stopDemo();
   get('instruction-controls').hidden = free;
@@ -266,7 +274,7 @@ function hit(midi: number) {
 }
 
 function playDemo(index: number) {
-  const { sequence: tones, phraseLength = tones.length } = currentStep();
+  const { sequence: tones, beats } = currentStep();
   const midi = tones[index];
   if (midi === undefined) {
     stopDemo();
@@ -276,8 +284,9 @@ function playDemo(index: number) {
   demoIndex = index;
   updateNotes();
   strike(midi);
-  const lastInPhrase = lessons[lessonIndex].steps && (index + 1) % phraseLength === 0;
-  demoTimer = window.setTimeout(() => playDemo(index + 1), lastInPhrase ? 1160 : 580);
+  const lastInPhrase = lessons[lessonIndex].steps && index === tones.length - 1;
+  const duration = beats?.[index] ?? (lastInPhrase ? 2 : 1);
+  demoTimer = window.setTimeout(() => playDemo(index + 1), duration * 580);
 }
 
 function updateShortcuts() {
@@ -293,6 +302,7 @@ function updateShortcuts() {
 }
 
 function openFreePlay() {
+  void prepareAudio();
   free = true;
   renderStep();
   title.focus();
@@ -301,12 +311,21 @@ function openFreePlay() {
 function toggleSound() {
   muted = !muted;
   setMuted(muted);
+  if (free && !muted) void prepareAudio();
   stopInstruction();
   sound.setAttribute('aria-pressed', String(!muted));
   sound.querySelector('use')!.setAttribute('href', muted ? '#icon-mute' : '#icon-volume');
 }
 
-keys.forEach(key => key.addEventListener('click', () => hit(Number(key.dataset.note))));
+keys.forEach(key => {
+  const midi = Number(key.dataset.note);
+  key.addEventListener('pointerdown', event => {
+    if (free && event.button === 0) hit(midi);
+  });
+  key.addEventListener('click', event => {
+    if (!free || event.detail === 0) hit(midi);
+  });
+});
 lessonButtons.forEach((button, index) => button.addEventListener('click', () => chooseLesson(index)));
 get('lesson-mode').addEventListener('click', () => {
   if (free) chooseLesson(lessonIndex);
@@ -349,7 +368,7 @@ shortcuts.addEventListener('change', () => {
 window.addEventListener('keydown', event => {
   if (!shortcuts.checked || dialog.open || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
   const midi = noteByShortcut.get(event.key.toUpperCase());
-  if (midi === undefined) return;
+  if (midi === undefined || keyByNote.get(midi)?.hidden) return;
   event.preventDefault();
   hit(midi);
 });

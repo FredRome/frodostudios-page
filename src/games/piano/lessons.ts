@@ -1,4 +1,17 @@
-export const notes = [
+type PianoNote = {
+  midi: number;
+  name: string;
+  label: string;
+  key: string;
+  after?: number;
+};
+
+export const notes: PianoNote[] = [
+  { midi: 55, name: 'G↓', label: 'Låga G', key: 'Z' },
+  { midi: 56, name: 'G♯', label: 'Låga giss', key: 'X', after: -2 },
+  { midi: 57, name: 'A↓', label: 'Låga A', key: 'C' },
+  { midi: 58, name: 'A♯', label: 'Låga aiss', key: 'V', after: -1 },
+  { midi: 59, name: 'B↓', label: 'Låga B', key: 'B' },
   { midi: 60, name: 'C', label: 'Mitten-C', key: 'A' },
   { midi: 61, name: 'C♯', label: 'Ciss', key: 'W', after: 1 },
   { midi: 62, name: 'D', label: 'D', key: 'S' },
@@ -17,7 +30,8 @@ export const notes = [
 type LessonStep = {
   prompt: string;
   sequence: number[];
-  phraseLength?: number;
+  beats?: number[];
+  phraseEnds?: number[];
 };
 type Lesson = {
   id: string;
@@ -25,6 +39,7 @@ type Lesson = {
   topic: string;
   intro: string;
   tip: string;
+  lowRange?: boolean;
 } & ((LessonStep & { steps?: never }) | { steps: LessonStep[] });
 
 // Upper melody, transposed from A major to C major.
@@ -56,6 +71,37 @@ const starPhrases: LessonStep[] = [
     sequence: [65, 65, 64, 64, 62, 62, 60],
   },
 ];
+
+// First verse of the lead voice, transposed from F major to C major.
+// Weckerlin (ed.), Chansons et rondes enfantines, Garnier, 1870, p. 85.
+// https://fr.wikisource.org/wiki/Frère_Jacques_(Weckerlin_1870)
+const jacobPhrases: LessonStep[] = [
+  { prompt: 'Börja på mitten-C. Spela tre toner uppåt och hoppa sedan tillbaka till början.', sequence: [60, 62, 64, 60], beats: [1, 1, 1, 1] },
+  { prompt: 'Spela de fyra första tonerna en gång till.', sequence: [60, 62, 64, 60], beats: [1, 1, 1, 1] },
+  { prompt: 'Börja på E och gå upp till G. Lyssna på hur den sista tonen får mer tid.', sequence: [64, 65, 67], beats: [1, 1, 2] },
+  { prompt: 'Spela samma tre toner en gång till. Börja på E igen.', sequence: [64, 65, 67], beats: [1, 1, 2] },
+  { prompt: 'Lyssna på de fyra snabba tonerna i början. Spela sedan alla sex i din egen takt.', sequence: [67, 69, 67, 65, 64, 60], beats: [0.5, 0.5, 0.5, 0.5, 1, 1] },
+  { prompt: 'Spela den snabba frasen en gång till. Börja på G.', sequence: [67, 69, 67, 65, 64, 60], beats: [0.5, 0.5, 0.5, 0.5, 1, 1] },
+  { prompt: 'Nu kommer klockorna. Spela mitten-C, sedan låga G längst till vänster och tillbaka till mitten-C.', sequence: [60, 55, 60], beats: [1, 1, 2] },
+  { prompt: 'Spela klockorna en gång till. Följ mitten-C, låga G och mitten-C.', sequence: [60, 55, 60], beats: [1, 1, 2] },
+];
+
+function wholeSong(phrases: LessonStep[]): LessonStep {
+  const sequence: number[] = [];
+  const beats: number[] = [];
+  const phraseEnds: number[] = [];
+  for (const phrase of phrases) {
+    sequence.push(...phrase.sequence);
+    beats.push(...(phrase.beats ?? phrase.sequence.map((_, index) => index === phrase.sequence.length - 1 ? 2 : 1)));
+    phraseEnds.push(sequence.length);
+  }
+  return {
+    prompt: 'Tryck på Lyssna för att höra hela sången. Spela den sedan från början till slut i din egen takt.',
+    sequence,
+    beats,
+    phraseEnds,
+  };
+}
 
 export const lessons: Lesson[] = [
   {
@@ -120,11 +166,16 @@ export const lessons: Lesson[] = [
     tip: 'På ett riktigt piano kan du låta sista tonen i varje fras klinga lite längre.',
     steps: [
       ...starPhrases,
-      {
-        prompt: 'Tryck på Lyssna för att höra hela sången. Spela den sedan från början till slut i din egen takt.',
-        sequence: starPhrases.flatMap(phrase => phrase.sequence),
-        phraseLength: starPhrases[0].sequence.length,
-      },
+      wholeSong(starPhrases),
     ],
+  },
+  {
+    id: 'broder-jakob',
+    title: 'Broder Jakob',
+    topic: 'Från första tonen till klockorna',
+    intro: 'Öva Broder Jakob en fras i taget och spela sedan hela sången.',
+    tip: 'Pilen vid G längst till vänster visar att det är ett lägre G.',
+    lowRange: true,
+    steps: [...jacobPhrases, wholeSong(jacobPhrases)],
   },
 ];

@@ -7,7 +7,7 @@ export function setMuted(value: boolean) {
   if (output && context) output.gain.setTargetAtTime(value ? 0 : 0.6, context.currentTime, 0.015);
 }
 
-export async function playNote(midi: number) {
+export function prepareAudio() {
   if (muted || !window.AudioContext) return;
 
   if (!context) {
@@ -17,8 +17,13 @@ export async function playNote(midi: number) {
     output.connect(context.destination);
   }
 
-  if (context.state !== 'running') await context.resume().catch(() => undefined);
-  if (muted || context.state !== 'running' || !output) return;
+  if (context.state !== 'running') return context.resume().catch(() => undefined);
+}
+
+export async function playNote(midi: number) {
+  const ready = prepareAudio();
+  if (ready) await ready;
+  if (muted || context?.state !== 'running' || !output) return;
 
   const start = context.currentTime;
   const frequency = 440 * 2 ** ((midi - 69) / 12);

@@ -163,6 +163,9 @@ progress::-moz-progress-bar { background: var(--purple); border-radius: 8px; }
 .instrument-top i { width: 6px; height: 6px; border-radius: 50%; background: #bfa7ff; box-shadow: 0 0 8px #bfa7ff83; }
 .instrument-top span { width: 23px; height: 2px; background: #534a70; border-radius: 2px; }
 .keys { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; position: relative; height: clamp(144px, 14vw, 185px); }
+.keys[data-low-range] { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.keys[data-low-range] .black-key { left: var(--low-after); }
+.keys[data-free] { touch-action: none; }
 .piano-key {
   padding: 0; border: 0; position: relative; display: flex; justify-content: center; align-items: end;
   user-select: none; transition: background-color 140ms, box-shadow 140ms;

@@ -28,7 +28,7 @@ const firstStep = first.steps ? first.steps[0] : first;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f7f7fd" />
-  <meta name="description" content="Lär dig spela piano med sju korta lektioner på svenska. För nybörjare mellan 6 och 10 år." />
+  <meta name="description" content="Lär dig spela piano med åtta korta lektioner på svenska. För nybörjare mellan 6 och 10 år." />
   <link rel="canonical" href="https://frodostudios.com/piano/" />
   <link rel="icon" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -104,7 +104,8 @@ const firstStep = first.steps ? first.steps[0] : first;
               <button
                 type="button"
                 class:list={['piano-key', note.after ? 'black-key' : 'white-key']}
-                style={note.after ? `--after: ${note.after * 12.5}%` : undefined}
+                style={note.after ? `--after: ${note.after * 12.5}%; --low-after: ${(note.after + 3) * 100 / 9}%` : undefined}
+                hidden={note.midi < 60}
                 data-note={note.midi}
                 data-shortcut={note.key}
                 data-target={note.midi === 60 ? '' : undefined}
@@ -156,6 +157,7 @@ const firstStep = first.steps ? first.steps[0] : first;
   <dialog id="help-dialog" aria-labelledby="help-title">
     <h2 id="help-title">Så spelar du</h2>
     <p>Tryck på en pianotangent för att spela en ton. På datorn kan du använda bokstäverna som står på tangenterna.</p>
+    <p>I <strong>Spela fritt</strong> kan du spela flera toner samtidigt med flera fingrar.</p>
     <p>Tryck på <strong>Lyssna</strong> för att höra tonerna. Följ sedan de markerade tangenterna i din egen takt.</p>
     <label class="shortcut-setting"><input type="checkbox" id="shortcuts" checked /> Spela med bokstäverna på datorn</label>
     <form method="dialog"><button class="demo" type="submit">Stäng</button></form>
