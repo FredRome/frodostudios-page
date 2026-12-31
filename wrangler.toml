@@ -1,0 +1,8 @@
+name = "frodostudios-page"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-03-18"
+
+[[env.production.d1_databases]]
+binding = "POPULAR"
+database_name = "frodostudios-popular"
+database_id = "c27d9ac5-c52d-4574-aa30-362e7597fe52"

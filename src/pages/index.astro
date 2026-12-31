@@ -1,4 +1,5 @@
 ---
+import Popular from '../Popular.astro';
 import Layout from '../layouts/Layout.astro';
 const logoHorizontal = '/brand/frodostudios-logo-horizontal-color.svg';
 const logoStacked = '/brand/frodostudios-logo-stacked-color.svg';
@@ -77,7 +78,7 @@ const games: {
   {
     id: 'broken-crown',
     name: 'The Broken Crown',
-    genre: 'Strategy',
+    genre: 'Tower Defense',
     tagline: 'Hold the gate, then march north',
     description:
       'In the mobile campaign, pair towers for combos and fight alongside heroes across 20 Siege Nights. Upgrade the Keep, march north to face the Frost Marshal, or take on a fresh Daily Siege.',
@@ -508,6 +509,8 @@ const storeGames = games.filter(({ links }) => links?.android || links?.ios);
           </div>
         </div>
       </section>
+
+      <Popular games={games} />
 
       {catalogs.map((catalog) => (
         <section id={catalog.id} class="scroll-mt-24 [&+section]:mt-24">

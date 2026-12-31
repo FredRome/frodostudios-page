@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS plays (
+  day TEXT NOT NULL,
+  game TEXT NOT NULL,
+  clicks INTEGER NOT NULL,
+  PRIMARY KEY (day, game)
+);
