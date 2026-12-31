@@ -128,7 +128,13 @@ function readInstruction() {
   }
 
   instructionStatus.textContent = '';
-  if (instructionAudio.getAttribute('src') !== track) instructionAudio.src = track;
+  if (instructionAudio.error) {
+    const retryUrl = new URL(track, window.location.href);
+    retryUrl.searchParams.set('retry', String(Date.now()));
+    instructionAudio.src = retryUrl.href;
+  } else if (instructionAudio.getAttribute('src') !== track) {
+    instructionAudio.src = track;
+  }
   updateInstructionButton(true);
   void instructionAudio.play().catch(error => {
     if (error.name === 'AbortError') return;
