@@ -14,7 +14,16 @@ export const notes = [
   { midi: 72, name: 'C', label: 'Höga C', key: 'K' },
 ];
 
-export const lessons = [
+type LessonStep = { prompt: string; sequence: number[] };
+type Lesson = {
+  id: string;
+  title: string;
+  topic: string;
+  intro: string;
+  tip: string;
+} & ((LessonStep & { steps?: never }) | { steps: LessonStep[] });
+
+export const lessons: Lesson[] = [
   {
     id: 'hitta-c',
     title: 'Hitta tonen C',
@@ -68,5 +77,41 @@ export const lessons = [
     prompt: 'Följ tonerna hela vägen till slutet.',
     tip: 'Ta en paus efter de första fyra tonerna om du vill.',
     sequence: [64, 60, 62, 65, 67, 64, 62, 60],
+  },
+  {
+    id: 'blinka-lilla-stjarna',
+    title: 'Blinka lilla stjärna',
+    topic: 'Din första sång',
+    intro: 'Spela Blinka lilla stjärna i sex korta steg.',
+    tip: 'På ett riktigt piano kan du låta sista tonen i varje steg klinga lite längre.',
+    // Upper melody, transposed from A major to C major.
+    // Hickson (ed.), The First Class Tune-Book, 4th ed., 1840, pp. 100–101.
+    // https://imslp.org/wiki/The_Singing_Master_(Various)
+    steps: [
+      {
+        prompt: 'Tryck på Lyssna först. Spela sedan de markerade tonerna i din egen takt.',
+        sequence: [60, 60, 67, 67, 69, 69, 67],
+      },
+      {
+        prompt: 'Nu går tonerna neråt. Spela två av varje ton tills du kommer till mitten-C.',
+        sequence: [65, 65, 64, 64, 62, 62, 60],
+      },
+      {
+        prompt: 'Börja på G. Spela samma ton två gånger innan du går vidare till nästa.',
+        sequence: [67, 67, 65, 65, 64, 64, 62],
+      },
+      {
+        prompt: 'Spela samma sju toner en gång till. Börja på G igen.',
+        sequence: [67, 67, 65, 65, 64, 64, 62],
+      },
+      {
+        prompt: 'Nu kommer början tillbaka. Spela två mitten-C och följ sedan de markerade tonerna.',
+        sequence: [60, 60, 67, 67, 69, 69, 67],
+      },
+      {
+        prompt: 'Sista steget! Gå neråt tills sången slutar på mitten-C.',
+        sequence: [65, 65, 64, 64, 62, 62, 60],
+      },
+    ],
   },
 ];

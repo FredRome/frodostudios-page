@@ -20,6 +20,7 @@ const icons = {
 };
 
 const first = lessons[0];
+const firstStep = first.steps ? first.steps[0] : first;
 ---
 <!doctype html>
 <html lang="sv">
@@ -27,7 +28,7 @@ const first = lessons[0];
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f7f7fd" />
-  <meta name="description" content="Lär dig spela piano med sex korta övningar på svenska. För nybörjare mellan 6 och 10 år." />
+  <meta name="description" content="Lär dig spela piano med sju korta lektioner på svenska. För nybörjare mellan 6 och 10 år." />
   <link rel="canonical" href="https://frodostudios.com/piano/" />
   <link rel="icon" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -80,8 +81,8 @@ const first = lessons[0];
       <section class="play-panel" aria-label="Spelövning">
         <div class="play-heading">
           <div>
-            <h2 id="play-title">Din tur!</h2>
-            <p id="prompt" role="status">{first.prompt}</p>
+            <h2 id="play-title" tabindex="-1">Din tur!</h2>
+            <p id="prompt" role="status">{firstStep.prompt}</p>
           </div>
           <div class="play-actions" id="play-actions">
             <button type="button" class="demo" id="demo"><svg aria-hidden="true"><use href="#icon-play" /></svg><span>Lyssna</span></button>
@@ -91,9 +92,9 @@ const first = lessons[0];
 
         <div class="sequence-row" id="sequence-row">
           <ol class="sequence" id="sequence" aria-label="Tonföljd" role="list">
-            {first.sequence.map((_, index) => <li aria-current={index === 0 ? 'step' : undefined}>C</li>)}
+            {firstStep.sequence.map((_, index) => <li aria-current={index === 0 ? 'step' : undefined}>C</li>)}
           </ol>
-          <span class="note-count" id="note-count">0 / {first.sequence.length} toner</span>
+          <span class="note-count" id="note-count">0 / {firstStep.sequence.length} toner</span>
         </div>
 
         <div class="instrument">
