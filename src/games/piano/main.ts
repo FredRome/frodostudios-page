@@ -89,13 +89,29 @@ function showNext(label: string) {
   next.hidden = false;
 }
 
+function renderSequence(tones: number[]) {
+  sequence.replaceChildren(...tones.map(midi => {
+    const item = document.createElement('li');
+    const note = notes.find(note => note.midi === midi)!;
+    item.textContent = midi === 72 ? 'C↑' : note.name;
+    if (midi === 72) item.setAttribute('aria-label', note.label);
+    return item;
+  }));
+}
+
 function updateNotes() {
-  const tones = currentStep().sequence;
+  const { sequence: tones, phraseLength = tones.length } = currentStep();
   const isDemo = demoIndex >= 0;
   const current = isDemo ? demoIndex : noteIndex;
+  const phraseStart = Math.floor(Math.min(current, tones.length - 1) / phraseLength) * phraseLength;
+  if (sequence.dataset.phraseStart !== String(phraseStart)) {
+    renderSequence(tones.slice(phraseStart, phraseStart + phraseLength));
+    sequence.dataset.phraseStart = String(phraseStart);
+  }
   [...sequence.children].forEach((item, index) => {
-    item.classList.toggle('played', index < current);
-    if (index === current) item.setAttribute('aria-current', 'step');
+    const toneIndex = phraseStart + index;
+    item.classList.toggle('played', toneIndex < current);
+    if (toneIndex === current) item.setAttribute('aria-current', 'step');
     else item.removeAttribute('aria-current');
   });
   keys.forEach(key => key.toggleAttribute('data-target', !free && Number(key.dataset.note) === tones[current]));
@@ -165,6 +181,7 @@ function renderStep() {
   const step = currentStep();
   noteIndex = 0;
   stopInstruction();
+  delete sequence.dataset.phraseStart;
   stopDemo();
   get('instruction-controls').hidden = free;
   title.textContent = free ? 'Spela fritt' : lesson.title;
@@ -182,14 +199,6 @@ function renderStep() {
   get('tip-text').textContent = free ? 'Spela från vänster till höger. Hör du hur tonerna blir högre?' : lesson.tip;
   get('lesson-mode').setAttribute('aria-pressed', String(!free));
   get('free-mode').setAttribute('aria-pressed', String(free));
-
-  sequence.replaceChildren(...step.sequence.map(midi => {
-    const item = document.createElement('li');
-    const note = notes.find(note => note.midi === midi)!;
-    item.textContent = midi === 72 ? 'C↑' : note.name;
-    if (midi === 72) item.setAttribute('aria-label', note.label);
-    return item;
-  }));
 
   updateProgress();
   updateNotes();
@@ -257,7 +266,7 @@ function hit(midi: number) {
 }
 
 function playDemo(index: number) {
-  const { sequence: tones } = currentStep();
+  const { sequence: tones, phraseLength = tones.length } = currentStep();
   const midi = tones[index];
   if (midi === undefined) {
     stopDemo();
@@ -267,8 +276,8 @@ function playDemo(index: number) {
   demoIndex = index;
   updateNotes();
   strike(midi);
-  const finalNoteOfSongStep = lessons[lessonIndex].steps && index === tones.length - 1;
-  demoTimer = window.setTimeout(() => playDemo(index + 1), finalNoteOfSongStep ? 1160 : 580);
+  const lastInPhrase = lessons[lessonIndex].steps && (index + 1) % phraseLength === 0;
+  demoTimer = window.setTimeout(() => playDemo(index + 1), lastInPhrase ? 1160 : 580);
 }
 
 function updateShortcuts() {
