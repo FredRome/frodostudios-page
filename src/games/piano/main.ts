@@ -1,0 +1,248 @@
+import { playNote, setMuted } from './audio';
+import { lessons, notes } from './lessons';
+
+const get = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const lessonButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-lesson]')];
+const keys = [...document.querySelectorAll<HTMLButtonElement>('[data-note]')];
+const keyByNote = new Map(keys.map(key => [Number(key.dataset.note), key]));
+const noteByShortcut = new Map(notes.map(note => [note.key, note.midi]));
+const dialog = get<HTMLDialogElement>('help-dialog');
+const demo = get<HTMLButtonElement>('demo');
+const sound = get<HTMLButtonElement>('sound');
+const shortcuts = get<HTMLInputElement>('shortcuts');
+const sequence = get('sequence');
+const prompt = get('prompt');
+const title = get('lesson-title');
+const next = get<HTMLButtonElement>('next');
+const storageKey = 'frodostudios:pianokompis:1';
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? '{}');
+    return {
+      completed: new Set(lessons.filter(lesson => Array.isArray(saved?.completed) && saved.completed.includes(lesson.id)).map(lesson => lesson.id)),
+      lessonIndex: Math.max(0, lessons.findIndex(lesson => lesson.id === saved?.lesson)),
+      shortcuts: saved?.shortcuts !== false,
+    };
+  } catch {
+    return { completed: new Set<string>(), lessonIndex: 0, shortcuts: true };
+  }
+}
+
+const saved = loadProgress();
+const completed = saved.completed;
+let lessonIndex = saved.lessonIndex;
+let noteIndex = 0;
+let demoIndex = -1;
+let demoTimer: number | undefined;
+let free = false;
+let muted = false;
+shortcuts.checked = saved.shortcuts;
+
+function saveProgress() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({
+      lesson: lessons[lessonIndex].id,
+      completed: [...completed],
+      shortcuts: shortcuts.checked,
+    }));
+  } catch {
+    // The current session still works when storage is disabled.
+  }
+}
+
+function updateProgress() {
+  get('star-count').textContent = `${completed.size} / ${lessons.length}`;
+  get('stars').setAttribute('aria-label', `${completed.size} av ${lessons.length} stjärnor`);
+  get('course-count').textContent = `${completed.size} av ${lessons.length} klara`;
+  get<HTMLProgressElement>('progress').value = completed.size;
+  lessonButtons.forEach((button, index) => {
+    const isComplete = completed.has(lessons[index].id);
+    button.classList.toggle('is-complete', isComplete);
+    if (isComplete) button.setAttribute('aria-label', `${lessons[index].title}, klar`);
+    if (index === lessonIndex && !free) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
+}
+
+function updateNotes() {
+  const tones = lessons[lessonIndex].sequence;
+  const isDemo = demoIndex >= 0;
+  const current = isDemo ? demoIndex : noteIndex;
+  [...sequence.children].forEach((item, index) => {
+    item.classList.toggle('played', index < current);
+    if (index === current) item.setAttribute('aria-current', 'step');
+    else item.removeAttribute('aria-current');
+  });
+  keys.forEach(key => key.toggleAttribute('data-target', !free && Number(key.dataset.note) === tones[current]));
+  get('note-count').textContent = isDemo ? 'Lyssnar…' : `${noteIndex} / ${tones.length} toner`;
+  demo.querySelector('span')!.textContent = isDemo ? 'Stoppa' : 'Lyssna';
+  demo.querySelector('use')!.setAttribute('href', isDemo ? '#icon-stop' : '#icon-play');
+}
+
+function stopDemo() {
+  window.clearTimeout(demoTimer);
+  demoIndex = -1;
+  updateNotes();
+}
+
+function renderLesson() {
+  const lesson = lessons[lessonIndex];
+  noteIndex = 0;
+  stopDemo();
+  title.textContent = free ? 'Spela fritt' : lesson.title;
+  get('lesson-tag').textContent = free ? 'Fritt spel' : `Lektion ${lessonIndex + 1} av ${lessons.length}`;
+  get('lesson-intro').textContent = free ? 'Testa alla tangenter och hitta på något eget.' : lesson.intro;
+  get('play-title').textContent = free ? 'Ditt piano' : 'Din tur!';
+  get('play-actions').hidden = free;
+  get('sequence-row').hidden = free;
+  next.hidden = true;
+  prompt.textContent = free ? 'Prova både vita och svarta tangenter.' : lesson.prompt;
+  get('tip-text').textContent = free ? 'Spela från vänster till höger. Hör du hur tonerna blir högre?' : lesson.tip;
+  get('lesson-mode').setAttribute('aria-pressed', String(!free));
+  get('free-mode').setAttribute('aria-pressed', String(free));
+
+  sequence.replaceChildren(...lesson.sequence.map(midi => {
+    const item = document.createElement('li');
+    const note = notes.find(note => note.midi === midi)!;
+    item.textContent = midi === 72 ? 'C↑' : note.name;
+    if (midi === 72) item.setAttribute('aria-label', note.label);
+    return item;
+  }));
+
+  updateProgress();
+  updateNotes();
+}
+
+function chooseLesson(index: number, focus = true) {
+  lessonIndex = index;
+  free = false;
+  renderLesson();
+  saveProgress();
+  if (focus) title.focus();
+}
+
+function strike(midi: number) {
+  const key = keyByNote.get(midi);
+  if (!key) return;
+  key.getAnimations().forEach(animation => animation.cancel());
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    key.animate([{ filter: 'brightness(.82)', translate: '0 3px' }, { filter: 'brightness(1)', translate: '0 0' }], 210);
+  }
+  void playNote(midi);
+}
+
+function hit(midi: number) {
+  if (demoIndex >= 0) {
+    stopDemo();
+    prompt.textContent = lessons[lessonIndex].prompt;
+  }
+  strike(midi);
+  if (free) return;
+
+  const lesson = lessons[lessonIndex];
+  const target = lesson.sequence[noteIndex];
+  if (target === undefined) return;
+  if (midi !== target) {
+    const note = notes.find(note => note.midi === target)!;
+    prompt.textContent = `Prova ${note.label}. Den tangenten lyser lila.`;
+    return;
+  }
+
+  noteIndex += 1;
+  updateNotes();
+  if (noteIndex < lesson.sequence.length) {
+    const note = notes.find(note => note.midi === lesson.sequence[noteIndex])!;
+    prompt.textContent = `Bra! Spela ${note.label}.`;
+    return;
+  }
+
+  const earnedStar = !completed.has(lesson.id);
+  completed.add(lesson.id);
+  saveProgress();
+  updateProgress();
+  get('play-title').textContent = 'Snyggt spelat!';
+  prompt.textContent = earnedStar ? 'Lektionen är klar. Du fick en stjärna!' : 'Du klarade lektionen igen!';
+  if (completed.size === lessons.length) prompt.textContent = 'Du har klarat alla lektioner och samlat alla stjärnor!';
+  next.firstChild!.textContent = lessonIndex === lessons.length - 1 ? 'Spela fritt ' : 'Nästa lektion ';
+  next.hidden = false;
+}
+
+function playDemo(index: number) {
+  const midi = lessons[lessonIndex].sequence[index];
+  if (midi === undefined) {
+    stopDemo();
+    prompt.textContent = noteIndex === lessons[lessonIndex].sequence.length ? 'Spela lektionen igen med Börja om.' : 'Nu är det din tur!';
+    return;
+  }
+  demoIndex = index;
+  updateNotes();
+  strike(midi);
+  demoTimer = window.setTimeout(() => playDemo(index + 1), 580);
+}
+
+function updateShortcuts() {
+  const enabled = shortcuts.checked;
+  keys.forEach(key => {
+    if (enabled) key.setAttribute('aria-keyshortcuts', key.dataset.shortcut!);
+    else key.removeAttribute('aria-keyshortcuts');
+  });
+  get('keys').classList.toggle('no-shortcuts', !enabled);
+  get('keyboard-hint').querySelector('span')!.textContent = enabled
+    ? 'Tryck på tangenterna eller använd bokstäverna.'
+    : 'Tryck på pianotangenterna för att spela.';
+}
+
+function openFreePlay() {
+  free = true;
+  renderLesson();
+  title.focus();
+}
+
+function toggleSound() {
+  muted = !muted;
+  setMuted(muted);
+  sound.setAttribute('aria-pressed', String(!muted));
+  sound.querySelector('use')!.setAttribute('href', muted ? '#icon-mute' : '#icon-volume');
+}
+
+keys.forEach(key => key.addEventListener('click', () => hit(Number(key.dataset.note))));
+lessonButtons.forEach((button, index) => button.addEventListener('click', () => chooseLesson(index)));
+get('lesson-mode').addEventListener('click', () => {
+  if (free) chooseLesson(lessonIndex);
+  else lessonButtons[lessonIndex].focus();
+});
+get('free-mode').addEventListener('click', openFreePlay);
+get('sound').addEventListener('click', toggleSound);
+get('restart').addEventListener('click', renderLesson);
+get('help').addEventListener('click', () => dialog.showModal());
+next.addEventListener('click', () => {
+  if (lessonIndex < lessons.length - 1) chooseLesson(lessonIndex + 1);
+  else openFreePlay();
+});
+
+demo.addEventListener('click', () => {
+  if (demoIndex >= 0) {
+    stopDemo();
+    prompt.textContent = lessons[lessonIndex].prompt;
+  } else {
+    prompt.textContent = muted ? 'Titta på tangenterna. Ljudet är av.' : 'Lyssna och titta på tangenterna.';
+    playDemo(0);
+  }
+});
+
+shortcuts.addEventListener('change', () => {
+  updateShortcuts();
+  saveProgress();
+});
+
+window.addEventListener('keydown', event => {
+  if (!shortcuts.checked || dialog.open || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+  const midi = noteByShortcut.get(event.key.toUpperCase());
+  if (midi === undefined) return;
+  event.preventDefault();
+  hit(midi);
+});
+
+renderLesson();
+updateShortcuts();
