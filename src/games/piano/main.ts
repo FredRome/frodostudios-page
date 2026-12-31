@@ -9,6 +9,15 @@ const noteByShortcut = new Map(notes.map(note => [note.key, note.midi]));
 const dialog = get<HTMLDialogElement>('help-dialog');
 const demo = get<HTMLButtonElement>('demo');
 const sound = get<HTMLButtonElement>('sound');
+const instructionButton = get<HTMLButtonElement>('read-instructions');
+const instructionStatus = get('instruction-status');
+const instructionTracks = import.meta.glob<string>('./instructions/*.mp3', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const instructionAudio = new Audio();
+instructionAudio.preload = 'none';
 const shortcuts = get<HTMLInputElement>('shortcuts');
 const sequence = get('sequence');
 const prompt = get('prompt');
@@ -86,10 +95,54 @@ function stopDemo() {
   updateNotes();
 }
 
+function updateInstructionButton(playing: boolean) {
+  instructionButton.querySelector('span')!.textContent = playing ? 'Stoppa uppläsning' : 'Läs upp';
+  instructionButton.querySelector('use')!.setAttribute('href', playing ? '#icon-stop' : '#icon-volume');
+}
+
+function stopInstruction() {
+  instructionAudio.pause();
+  if (instructionAudio.currentTime) instructionAudio.currentTime = 0;
+  updateInstructionButton(false);
+  instructionStatus.textContent = '';
+}
+
+function readInstruction() {
+  if (!instructionAudio.paused) {
+    stopInstruction();
+    return;
+  }
+  if (muted) {
+    instructionStatus.textContent = 'Slå på ljudet för att höra instruktionen.';
+    return;
+  }
+
+  if (demoIndex >= 0) {
+    stopDemo();
+    prompt.textContent = lessons[lessonIndex].prompt;
+  }
+  const track = instructionTracks[`./instructions/${lessons[lessonIndex].id}.mp3`];
+  if (!track) {
+    instructionStatus.textContent = 'Uppläsningen kunde inte laddas.';
+    return;
+  }
+
+  instructionStatus.textContent = '';
+  if (instructionAudio.getAttribute('src') !== track) instructionAudio.src = track;
+  updateInstructionButton(true);
+  void instructionAudio.play().catch(error => {
+    if (error.name === 'AbortError') return;
+    stopInstruction();
+    instructionStatus.textContent = 'Uppläsningen kunde inte spelas. Försök igen.';
+  });
+}
+
 function renderLesson() {
   const lesson = lessons[lessonIndex];
   noteIndex = 0;
+  stopInstruction();
   stopDemo();
+  get('instruction-controls').hidden = free;
   title.textContent = free ? 'Spela fritt' : lesson.title;
   get('lesson-tag').textContent = free ? 'Fritt spel' : `Lektion ${lessonIndex + 1} av ${lessons.length}`;
   get('lesson-intro').textContent = free ? 'Testa alla tangenter och hitta på något eget.' : lesson.intro;
@@ -202,6 +255,7 @@ function openFreePlay() {
 function toggleSound() {
   muted = !muted;
   setMuted(muted);
+  stopInstruction();
   sound.setAttribute('aria-pressed', String(!muted));
   sound.querySelector('use')!.setAttribute('href', muted ? '#icon-mute' : '#icon-volume');
 }
@@ -214,6 +268,8 @@ get('lesson-mode').addEventListener('click', () => {
 });
 get('free-mode').addEventListener('click', openFreePlay);
 get('sound').addEventListener('click', toggleSound);
+instructionButton.addEventListener('click', readInstruction);
+instructionAudio.addEventListener('ended', stopInstruction);
 get('restart').addEventListener('click', renderLesson);
 get('help').addEventListener('click', () => dialog.showModal());
 next.addEventListener('click', () => {
@@ -226,6 +282,7 @@ demo.addEventListener('click', () => {
     stopDemo();
     prompt.textContent = lessons[lessonIndex].prompt;
   } else {
+    stopInstruction();
     prompt.textContent = muted ? 'Titta på tangenterna. Ljudet är av.' : 'Lyssna och titta på tangenterna.';
     playDemo(0);
   }

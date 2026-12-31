@@ -109,6 +109,17 @@ progress::-moz-progress-bar { background: var(--purple); border-radius: 8px; }
 .lesson-banner h1 { font-size: clamp(2.15rem, 3.8vw, 3.45rem); letter-spacing: -.025em; text-wrap: balance; }
 .lesson-banner h1:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; border-radius: 4px; }
 #lesson-intro { max-width: 43ch; margin-top: 9px; color: #48425f; line-height: 1.5; font-size: .96rem; }
+.instruction-controls { margin-top: 12px; }
+.instruction-button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 7px 12px;
+  color: var(--purple-dark); background: #fff; border: 1px solid #d5c7f7; border-radius: 11px;
+  font-size: .85rem; font-weight: 700;
+}
+.instruction-button:hover { background: #f7f3ff; border-color: #b6a4ef; }
+.instruction-button svg { width: 18px; height: 18px; }
+.instruction-status { color: #48425f; font-size: .79rem; }
+.instruction-status:not(:empty) { margin-top: 5px; }
+
 .mascot-wrap { position: relative; height: 100%; display: grid; align-items: center; justify-items: center; }
 .mascot-wrap::before {
   content: ""; position: absolute; inset: auto; width: 78%; aspect-ratio: 1; z-index: -1;

@@ -67,6 +67,12 @@ const first = lessons[0];
           <p class="lesson-tag"><svg aria-hidden="true"><use href="#icon-note" /></svg><span id="lesson-tag">Lektion 1 av {lessons.length}</span></p>
           <h1 id="lesson-title" tabindex="-1">{first.title}</h1>
           <p id="lesson-intro">{first.intro}</p>
+          <div class="instruction-controls" id="instruction-controls">
+            <button type="button" class="instruction-button" id="read-instructions">
+              <svg aria-hidden="true"><use href="#icon-volume" /></svg><span>Läs upp</span>
+            </button>
+            <p class="instruction-status" id="instruction-status" role="status"></p>
+          </div>
         </div>
         <div class="mascot-wrap"><img src="/games/piano/mascot.webp" width="660" height="536" alt="" /></div>
       </section>
