@@ -1,0 +1,143 @@
+<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg"><meta name="description" content="Spela Skolkompis på svenska. Gör val, samla poäng och utforska vänskap under din första dag i skolan."><meta property="og:image" content="https://frodostudios.com/games/skolkompis.webp"><title>Skolkompis – Första dagen</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#212e51;background:#fffaec;font:600 18px system-ui;--round:"Arial Rounded MT Bold",ui-rounded,system-ui;--head:clamp(72px,10vh,94px)}
+button{cursor:pointer;color:inherit;font:inherit;border:0;transition:transform .15s,filter .15s}button:hover{transform:translateY(-2px);filter:brightness(.97)}button:active{transform:translateY(2px)}button:focus-visible{outline:4px solid #3068dc;outline-offset:3px}
+header,.brand,.points,.row,.meter,button,.tools,.tag{display:flex;align-items:center}header{background:#fffcf3;padding:0 4vw;height:var(--head);justify-content:space-between;position:relative;box-shadow:0 3px 9px #43301626;z-index:1}
+.brand{font:900 clamp(24px,2.4vw,36px) var(--round);letter-spacing:-1.2px;gap:10px}.brand svg{width:1.55em;transform:rotate(-9deg)}
+.tools,.meter{gap:16px}.meter{position:absolute;left:50%;transform:translateX(-50%);font:800 17px var(--round)}#bars{display:flex;gap:6px}i{height:13px;width:clamp(22px,3vw,49px);background:#e5e5dc;border-radius:20px;box-shadow:inset 0 2px #20224412}.lit{background:#22b69b}
+.points,.circle{border-radius:40px;padding:0 18px 0 10px;height:46px;background:#fff0b6;gap:8px;font:800 19px var(--round);border:2px solid #ffdc72}.points svg{width:32px}.circle{justify-content:center;width:46px;padding:0;border-color:#e4e3df;background:white;font-size:25px}
+main{position:relative;min-height:calc(100svh - var(--head));display:flex;align-items:center;justify-content:flex-end;padding:3vh 4vw}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+article,dialog{background:#fffdf6;border:4px solid white;border-radius:32px;box-shadow:0 7px #e6d9bb,0 16px 38px #4f321840;position:relative;width:min(43vw,620px);padding:clamp(22px,2.45vw,42px);animation:enter .25s ease-out}
+@keyframes enter{from{transform:translateY(8px);opacity:.7}}
+.row{justify-content:space-between}.tag{gap:6px;color:#087664;background:#d6f5e9;font:800 16px var(--round);padding:8px 14px;border-radius:22px}.tag svg{width:20px}
+#listen{background:#edf0ff;color:#4e4cb4;border-radius:30px;font:800 16px var(--round);gap:7px;padding:9px 14px}#listen svg{width:22px}
+h1,h2{font:900 clamp(31px,3.15vw,50px)/1.08 var(--round);letter-spacing:-1.3px;margin:20px 0 12px}p{font-size:clamp(17px,1.48vw,23px);line-height:1.47;font-weight:500;margin:0 0 24px}
+#actions{display:grid;gap:15px}.choice,.next{width:100%;min-height:clamp(66px,9vh,94px);padding:12px 16px;text-align:left;background:var(--bg);border:2px solid var(--edge);border-radius:19px;box-shadow:0 4px var(--edge);gap:14px;font:750 clamp(16px,1.3vw,21px)/1.33 var(--round)}
+.choice:nth-child(1){--bg:#e6f2ff;--edge:#98c7fc;--accent:#357ad5}
+.choice:nth-child(2){--bg:#f1eaff;--edge:#c9aff9;--accent:#8654cf}
+.choice:nth-child(3){--bg:#ffeddc;--edge:#ffbc83;--accent:#c85b1b}
+b{flex:none;display:grid;place-items:center;background:var(--accent);color:white;width:2em;height:2em;border-radius:50%;font-size:1.05em}
+.next{--bg:#206859;--edge:#124a40;color:white;justify-content:center}.retry{background:none;justify-content:center;font-size:16px;padding:8px}
+dialog{width:min(90%,490px);color:inherit;margin:auto}dialog::backdrop{background:#17264488}dialog h2{font-size:32px}dialog p{font-size:18px}
+@media(min-width:861px) and (max-height:760px){article{padding:21px 26px}h1{font-size:35px;margin:12px 0}p{font-size:18px;margin-bottom:17px}.choice,.next{min-height:60px;padding:9px 14px;font-size:17px}}
+@media(max-width:860px),(max-aspect-ratio:11/10){
+body{--head:92px}header{align-items:flex-start;padding:11px 4vw}.meter{bottom:11px;font-size:14px;width:92%;gap:10px}#bars{flex:1}i{flex:1;height:9px}.brand{font-size:22px;gap:4px}.tools{gap:7px}.points,.circle{height:37px;font-size:15px;padding:0 9px;gap:4px}.circle{width:37px;font-size:21px}.points svg{width:24px}
+main{display:block;padding:0 0 20px;min-height:0}canvas{position:relative;display:block;height:min(70vw,43svh)}article{width:min(96%,620px);margin:-20px auto 0;padding:16px;border-radius:24px}.tag,#listen{font-size:14px;padding:7px 10px}h1{font-size:29px;margin:12px 0 8px}p{font-size:16px;margin-bottom:15px}.choice,.next{padding:9px 10px;gap:10px;min-height:55px}#actions{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 60 60" fill="#ffbf35" stroke="#212e51" stroke-width="3.3"><rect x="22" y="3" width="17" height="14" rx="6" fill="none"/><rect x="4" y="31" width="52" height="21" rx="6" fill="#ff804b"/><path d="M10 49V27a20 18 0 0 1 40 0v22q0 7-7 7H17q-7 0-7-7Z"/><rect x="17" y="34" width="26" height="16" rx="5" fill="#ff834e"/><path d="M18 40h24"/><path d="M30 30Q17 22 24 18q3-2 6 2 3-4 6-2 7 4-6 12" fill="white" stroke-width="2"/></svg>Skolkompis</div>
+<div class="meter"><div id="bars"></div><span id="step"></span></div>
+<div class="tools"><div class="points"><svg viewBox="0 0 40 40"><path d="M18 5Q20 1 22 5L27 14L37 15Q40 16 37 19L30 26L32 36Q32 39 28 37L20 33L11 37Q8 38 8 35L10 26L3 19Q0 16 4 15L14 14Z" fill="#ffc52e" stroke="#d9850c" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 15L20 9" stroke="#fff5b0" stroke-width="3" stroke-linecap="round"/></svg><span id="score"></span></div><button class="circle" id="help" aria-label="Så spelar du">?</button></div></header>
+<main><canvas aria-hidden="true"></canvas><article><div class="row"><div class="tag"></div><button id="listen"></button></div><div aria-live="polite"><h1></h1><p></p></div><div id="actions"></div></article></main>
+<dialog><h2>Så spelar du</h2><p>Du är flickan med gul tröja. Följ med på din första dag i skolan och välj A, B eller C.</p><p>Du får 0, 1 eller 2 poäng för varje val. Du kan prova igen. Bara ditt senaste val i varje situation räknas.</p><p>Tryck på Lyssna för att höra texten.</p><button class="next">Tillbaka till spelet</button></dialog>
+<script>const story = [
+[0,"Skolgården","Första dagen","Du är ny på skolan. En pojke sitter ensam på en bänk och tittar ner. Vad gör du?",[
+["Jag går förbi utan att säga något.",0,"En ny chans","Det kan kännas pirrigt att säga hej. Kanske är han också nervös. Hur kan du visa att du har sett honom?"],
+["Jag säger hej och frågar om jag får sitta där.",2,"Ett första hej","”Ja, gärna! Jag heter Leo”, säger han och gör plats. När du frågar får Leo själv välja om han vill ha sällskap."],
+["Jag ler och vinkar på väg in.",1,"En liten vink","Pojken vinkar tillbaka. Ett leende kan vara ett bra första steg när det känns nervöst."]]],
+[1,"Klassrummet","Den gröna pennan","Du och Liv ritar. Du behöver den enda gröna pennan, men Liv använder den. Vad gör du?",[
+["Jag frågar om jag får låna den sedan.",2,"Ni turas om","”Visst, jag ska bara rita ett löv till!” säger Liv. Du ritar himlen så länge. Nu får båda rita klart."],
+["Jag tar den när Liv tittar bort.",0,"Vart tog den vägen?","Liv letar efter pennan och tappar lusten att rita. Vad kan du säga för att ni båda ska få använda den?"],
+["Jag ritar ett blått träd i stället.",1,"Ett blått träd!","Du hittar en egen lösning och Liv får rita klart. Om du ändå vill ha grönt kan du fråga om ni kan turas om."]]],
+[2,"Fotbollsplanen","Vems boll?","På rasten nuddar bollen din sko innan den rullar ut. Sam tror att han var sist på bollen. Vad säger du?",[
+["”Bra, då får mitt lag bollen!”",0,"Blev det rättvist?","Du vet att bollen nuddade din sko. Hur skulle det kännas om det andra laget gjorde så mot dig?"],
+["”Ska vi spela om?”",1,"Ett nytt försök","Sam går med på att spela om. Men du vet vem som rörde bollen sist. Du kan berätta det för honom."],
+["”Den tog på min sko. Er boll!”",2,"Ärligt spel","”Tack för att du sa till!” ropar Sam. Det blir lättare att lita på varandra när alla säger vad som hände."]]],
+[2,"Fotbollsplanen","En paus, tack","Du vill vila. Sam säger att du måste spela en match till för att få vara hans kompis. Vad gör du?",[
+["Jag säger att jag vill vila och gärna leker sen.",2,"Du får säga nej","Du sätter dig i skuggan. Sam hittar en annan spelare. Du får bestämma över din kropp även när en kompis vill något annat."],
+["Jag spelar ändå för att Sam ska gilla mig.",0,"Lyssna på kroppen","Du blir ännu tröttare. Du behöver aldrig spela för att förtjäna en kompis. Hur kan du säga vad du behöver?"],
+["Jag går och vilar utan att svara.",1,"En stund i skuggan","Du tar den paus du behöver. Om du vill kan du berätta för Sam att du gärna leker senare."]]],
+[1,"Klassrummet","Ett litet misstag","När du sträcker dig efter en penna råkar du rita ett streck på Livs bild. Hon blir ledsen. Vad gör du?",[
+["Jag suddar på bilden utan att fråga.",1,"Fråga först","Du vill hjälpa till, men färgen smetas ut. Liv kanske har en egen idé. Fråga henne innan du ändrar mer."],
+["Jag säger att strecket redan fanns.",0,"Ett svårt ögonblick","Liv såg vad som hände. Det kan vara svårt att erkänna ett misstag. Vad kan du säga för att göra det bättre?"],
+["Jag säger förlåt och frågar hur jag kan hjälpa.",2,"En ny gren","Liv vill göra strecket till en gren. Du hjälper henne rita löv. När du frågar får hon bestämma över sin bild."]]],
+[3,"Korridoren","Leos hemlighet","På väg hem berättar Leo att några barn knuffar honom varje dag. Han vill att du håller det hemligt. Vad gör du?",[
+["Jag lovar att aldrig berätta.",0,"En tung hemlighet","Leo behöver hjälp för att knuffarna ska sluta. Det är okej att berätta för en trygg vuxen när någon far illa."],
+["Jag erbjuder mig att följa med till en trygg vuxen.",2,"Hjälp tillsammans","Ni pratar med en lärare som lyssnar och hjälper Leo. Om den första vuxna inte hjälper, berätta för en annan."],
+["Jag säger att han får gå med mig i morgon.",1,"Fint med sällskap","Leo blir glad. En vuxen behöver också få veta vad som händer så att knuffarna kan sluta. Berätta för någon du litar på."]]]
+]         
+const ending = ["Skoldagen är slut!","Du har övat på att bjuda in, vara ärlig och säga nej. Vilket val vill du prova i verkligheten?"]
+
+const $ = (s       ) => document.querySelector(s) 
+const canvas = $('canvas')                     
+const ctx = canvas.getContext('2d') 
+const art = new Image()
+let stage=0, pick=-1, total=0
+const current=()=>story[Math.min(stage,story.length-1)]
+const points=()=>total+(current()[4][pick]?.[1]??0)
+function draw(){
+ if(!art.naturalWidth)return
+ const w=canvas.width=canvas.clientWidth*2,h=canvas.height=canvas.clientHeight*2
+ const scene=current()[0], x=scene%2*768+2,y=Math.floor(scene/2)*512+2
+ const mobile=getComputedStyle(canvas).position==='relative'
+ const width=mobile?Math.min(764,Math.max(470,500*w/h)):764
+ const height=mobile?Math.min(508,width*h/w):508
+ const split=Math.round(w*.525)
+ if(mobile)ctx.drawImage(art,x,y+(508-height)*.6,width,height,0,0,w,h)
+ else{
+ ctx.drawImage(art,x,y,452,508,0,0,split,h)
+ ctx.drawImage(art,x+452,y,312,508,split,0,w-split,h)
+ }
+}
+art.onload=draw
+art.src='/skolkompis/skola.webp'
+new ResizeObserver(draw).observe(canvas)
+const audio=new Audio()
+const speaker='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" stroke-linejoin="round"/><path d="M16 9q3 3 0 6M19 5q6 7 0 14"/></svg>'
+function stopAudio(){
+ audio.pause()
+ $('#listen').innerHTML=speaker+'Lyssna'
+}
+audio.onended=stopAudio
+$('#listen').addEventListener('click',()=>{
+ if(!audio.paused)return stopAudio()
+ audio.src='/skolkompis/'+stage+'-'+(pick+1)+'.mp3'
+ $('#listen').textContent='■ Stopp'
+ audio.play().catch(stopAudio)
+})
+function button(label       ,action         ,style='next',index=-1){
+ const el=document.createElement('button')
+ el.className=style
+ if(index>=0){
+ const badge=document.createElement('b')
+ badge.textContent='ABC'[index]
+ el.append(badge)
+ }
+ el.append(label)
+ el.onclick=()=>{action();render();window.scrollTo(0,0)}
+ $('#actions').append(el)
+}
+const pin='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 23C9 19 3 14 3 9a9 9 0 1 1 18 0c0 5-6 10-9 14"/><circle cx="12" cy="9" r="3.5" fill="#d6f5e9"/></svg>'
+function render(){
+ stopAudio()
+ const [,place,title,body,options]=current()
+ const done=stage===story.length
+ const result=options[pick]
+ $('#bars').innerHTML=story.map((_,i)=>i<=stage?'<i class="lit"></i>':'<i></i>').join('')
+ $('#step').textContent=Math.min(stage+1,story.length)+' av '+story.length
+ $('#score').textContent=points()+' poäng'
+ $('.tag').innerHTML=done?total+' av 12 poäng':result?'★ +'+result[1]+' poäng':pin+place
+ $('h1').textContent=done?ending[0]:result?result[2]:title
+ $('article p').textContent=done?ending[1]:result?result[3]:body
+ $('#actions').replaceChildren()
+ if(done)button('Spela igen',()=>{stage=total=0})
+ else if(result){
+ button(stage===5?'Se ditt resultat →':'Gå vidare →',()=>{total=points();stage++;pick=-1})
+ button('Prova ett annat val',()=>pick=-1,'retry')
+ }else options.forEach(([label],i)=>button(label,()=>pick=i,'choice',i))
+ draw()
+}
+const help=$('dialog')                     
+$('#help').addEventListener('click',()=>{stopAudio();help.showModal()})
+$('dialog button').addEventListener('click',()=>help.close())
+document.addEventListener('keydown',e=>{
+ if(help.open||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return
+ if(e.key==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()
+ const idx='abc'.indexOf(e.key.toLowerCase())
+ if(idx>=0)document.querySelectorAll                   ('.choice')[idx]?.click()
+})
+Object.assign(window,{advanceTime:draw,render_game_to_text:()=>JSON.stringify({stage,score:points(),pick,mode:help.open?'help':stage===6?'end':pick<0?'choose':'feedback',text:$(help.open?'dialog':'article').textContent,reading:!audio.paused})})
+render()
+</script></html>
